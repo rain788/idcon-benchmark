@@ -1,0 +1,23 @@
+# tests/test_minimal_cases.py asp_cautious with clingo 5.8.3 (2026-12-03T11:47:19Z)
+## v1.3 adapter (fixed)
+case                     asp_cautious
+anchor_outside_domain           EMPTY   expected EMPTY
+empty_domain                    EMPTY   expected EMPTY
+no_host_edge                    EMPTY   expected EMPTY
+two_placements_S_V            UNKNOWN   expected UNKNOWN
+two_placements_S_U            UNKNOWN   expected UNKNOWN
+two_placements_S_S          SATISFIES   expected SATISFIES
+two_placements_V_V           VIOLATES   expected VIOLATES
+unique_placement_S          SATISFIES   expected SATISFIES
+PASSED
+## v1.2 adapter (before the fix), same cases
+case                     asp_cautious
+anchor_outside_domain         UNKNOWN   expected EMPTY
+empty_domain                  UNKNOWN   expected EMPTY
+no_host_edge                    EMPTY   expected EMPTY
+two_placements_S_V            UNKNOWN   expected UNKNOWN
+two_placements_S_U            UNKNOWN   expected UNKNOWN
+two_placements_S_S          SATISFIES   expected SATISFIES
+two_placements_V_V           VIOLATES   expected VIOLATES
+unique_placement_S          SATISFIES   expected SATISFIES
+FAILED [('anchor_outside_domain', 'asp_cautious', 'UNKNOWN'), ('empty_domain', 'asp_cautious', 'UNKNOWN')]

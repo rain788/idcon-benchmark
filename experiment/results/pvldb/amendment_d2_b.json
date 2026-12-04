@@ -1,0 +1,10 @@
+{
+ "record": "Amendment D2-B",
+ "written_utc": "2026-12-03T17:30:23Z",
+ "change": "One worker and the default stack. Pass A with two workers produced runtime errors in solver processes (Glasgow exit -7/SIGBUS, LAD2025 and CaDiCaL failures; 196 of 4,967 runs). Diagnosis on a single run: one default Glasgow process on an IdCon-Cite PubMed task peaks at about 3.5 GB resident memory on this 3.9 GB VM without swap, and fails with SIGBUS when memory (including the tmpfs that holds solver input files) runs out; with two workers or with the unlimited stack copied from the stage-3 orchestrator ('ulimit -s unlimited', needed there only by LAD2025 on 16,384-entity hosts, which D2 excludes) it fails more often. D2 therefore runs ONE worker (no concurrent benchmark process at all) with the default 8 MB stack. Every probe and pass-A record written before this amendment (two attempts: 4,967 and 260 pass-A runs; 532 probe rows each) is void, kept in results/pvldb/d2_void_stack/ and not used in any analysis; probe and pass A start again. Runs that still end in a solver-process failure from memory exhaustion are reported as resource failures, separately from budget exhaustion. Nothing else changes.",
+ "found": "inspecting runtime errors of the partial pass A before any analysis of outcomes or times",
+ "hashes": {
+  "diagnostic/run_d2.sh": "6551a51c2f4f59d36c0fe67248d7c226857a8f144df1ba50a025caf73954262b",
+  "diagnostic/single_machine.py": "64b0f07feae31db66506c018a4ed95c375b8417b4a4eeb136e8506c5f28ee175"
+ }
+}

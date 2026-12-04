@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\caption{IdCon-Hard by stratum (D2), PAR-2 (ms). Bold: best; last row: 95\% ancestor-bootstrap interval of best minus runner-up ($^{\circ}$: includes 0).}
+\label{tab:strata-hard}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr}
+\toprule
+Method & 2k plain & 4k plain & 8k plain & 2k constr. & 4k constr. & 8k constr.\\
+\midrule
+LAD & \textbf{141} & \textbf{350} & 1,323 & \textbf{833} & 1,998 & 3,287\\
+Glasgow & 437 & 675 & 1,411 & 1,797 & 3,148 & 4,000\\
+Glasgow-staged & 410 & 523 & \textbf{955} & 1,381 & 2,363 & 3,457\\
+CP-SAT & 3,829 & 3,953 & 3,916 & 888 & \textbf{1,303} & \textbf{3,131}\\
+Trad-CP & 2,240 & 3,471 & 3,955 & 1,727 & 3,076 & 3,711\\
+Enum-Glasgow & 3,302 & 3,230 & 3,504 & 4,000 & 4,000 & 4,000\\
+Enum-VF2 & 3,953 & 3,833 & 4,000 & 3,877 & 4,000 & 4,000\\
+ASP-cautious & 3,311 & 4,000 & 4,000 & 3,765 & 4,000 & 4,000\\
+SAT & 1,732 & 3,953 & 3,953 & 1,326 & 3,928 & 3,953\\
+\midrule
+First-match & 1,655 & 2,353 & 2,427 & 806 & 1,173 & 1,962\\
+\midrule
+Best vs.\ 2nd, 95\% CI & [-588, 50]$^{\circ}$ & [-306, -39] & [-479, -255] & [-330, 232]$^{\circ}$ & [-849, -549] & [-406, 93]$^{\circ}$\\
+\bottomrule
+\end{tabular*}
+\end{table*}

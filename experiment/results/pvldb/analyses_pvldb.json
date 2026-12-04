@@ -1,0 +1,488 @@
+{
+ "cite": {
+  "asp_audit": {
+   "asp_answered_on_empty": 0,
+   "asp_runs": 384,
+   "asp_runs_on_empty": 0,
+   "empty_tasks": 0,
+   "signature_runs": 0
+  },
+  "fm": {
+   "unanswered": 172,
+   "wrong": 80
+  },
+  "fm_answered": 194,
+  "fm_by_set": {
+   "SV": {
+    "unanswered": 172,
+    "wrong": 80
+   }
+  },
+  "fm_runs": 384,
+  "fm_unknown_runs": 252,
+  "fm_wrong": 80,
+  "forced": 126,
+  "reach": {
+   "SV": 126
+  },
+  "table_decided": 0,
+  "tasks": 192,
+  "unknown": 126
+ },
+ "cite_hosts": {
+  "cora": {
+   "asp_cautious": {
+    "correct": 192,
+    "par2": 305.4195118697797,
+    "runs": 192,
+    "wrong": 0
+   },
+   "enum_glasgow": {
+    "correct": 104,
+    "par2": 2235.4218012447764,
+    "runs": 192,
+    "wrong": 0
+   },
+   "enum_nx": {
+    "correct": 51,
+    "par2": 3076.5963693333347,
+    "runs": 192,
+    "wrong": 0
+   },
+   "first_match": {
+    "correct": 114,
+    "par2": 1673.7875160000174,
+    "runs": 192,
+    "wrong": 78
+   },
+   "glasgow": {
+    "correct": 92,
+    "par2": 2512.346970703133,
+    "runs": 192,
+    "wrong": 0
+   },
+   "glasgow_staged": {
+    "correct": 124,
+    "par2": 1829.8559581614702,
+    "runs": 192,
+    "wrong": 0
+   },
+   "lad_state": {
+    "correct": 192,
+    "par2": 171.4028403177371,
+    "runs": 192,
+    "wrong": 0
+   },
+   "sat_cadical": {
+    "correct": 192,
+    "par2": 201.70438498436826,
+    "runs": 192,
+    "wrong": 0
+   },
+   "traditional_cp": {
+    "correct": 190,
+    "par2": 375.9028252968921,
+    "runs": 192,
+    "wrong": 0
+   },
+   "whole_cp": {
+    "correct": 124,
+    "par2": 1821.7751497916706,
+    "runs": 192,
+    "wrong": 0
+   }
+  },
+  "pubmed": {
+   "asp_cautious": {
+    "correct": 31,
+    "par2": 3622.08701733854,
+    "runs": 192,
+    "wrong": 0
+   },
+   "enum_glasgow": {
+    "correct": 0,
+    "par2": 4000.0,
+    "runs": 192,
+    "wrong": 0
+   },
+   "enum_nx": {
+    "correct": 26,
+    "par2": 3523.391985166669,
+    "runs": 192,
+    "wrong": 0
+   },
+   "first_match": {
+    "correct": 0,
+    "par2": 4000.0,
+    "runs": 192,
+    "wrong": 2
+   },
+   "glasgow": {
+    "correct": 0,
+    "par2": 4000.0,
+    "runs": 192,
+    "wrong": 0
+   },
+   "glasgow_staged": {
+    "correct": 2,
+    "par2": 3977.6973563177075,
+    "runs": 192,
+    "wrong": 0
+   },
+   "lad_state": {
+    "correct": 0,
+    "par2": 4000.0,
+    "runs": 192,
+    "wrong": 0
+   },
+   "sat_cadical": {
+    "correct": 73,
+    "par2": 2993.7075611302143,
+    "runs": 192,
+    "wrong": 0
+   },
+   "traditional_cp": {
+    "correct": 0,
+    "par2": 4000.0,
+    "runs": 192,
+    "wrong": 0
+   },
+   "whole_cp": {
+    "correct": 0,
+    "par2": 4000.0,
+    "runs": 192,
+    "wrong": 0
+   }
+  }
+ },
+ "cite_hosts_b10": {
+  "cora": {
+   "glasgow_staged": {
+    "correct": 29,
+    "par2": 4682.647263975837,
+    "runs": 36,
+    "wrong": 0
+   },
+   "whole_cp": {
+    "correct": 24,
+    "par2": 5373.887796735182,
+    "runs": 34,
+    "wrong": 0
+   }
+  },
+  "pubmed": {
+   "asp_cautious": {
+    "correct": 83,
+    "par2": 4251.784283909191,
+    "runs": 83,
+    "wrong": 0
+   },
+   "glasgow_staged": {
+    "correct": 17,
+    "par2": 4290.175034604146,
+    "runs": 95,
+    "wrong": 0
+   },
+   "lad_state": {
+    "correct": 95,
+    "par2": 6256.972318510388,
+    "runs": 96,
+    "wrong": 0
+   },
+   "sat_cadical": {
+    "correct": 63,
+    "par2": 3248.9247323486175,
+    "runs": 63,
+    "wrong": 0
+   },
+   "whole_cp": {
+    "correct": 2,
+    "par2": 4001.972592791674,
+    "runs": 96,
+    "wrong": 0
+   }
+  }
+ },
+ "domains": {
+  "idcon_cite": {
+   "cora": {
+    "ancestors": 48,
+    "edges": 5278,
+    "free_median": 1640.0,
+    "lab_frac": 0.11069054652880354,
+    "lab_median": 299.75,
+    "logspace_median": 40.94059330258975,
+    "n": 2708
+   },
+   "pubmed": {
+    "ancestors": 48,
+    "edges": 44324,
+    "free_median": 10623.0,
+    "lab_frac": 0.20809453770857636,
+    "lab_median": 4103.0,
+    "logspace_median": 57.356186232448735,
+    "n": 19717
+   }
+  },
+  "idcon_hprd": {
+   "hprd": {
+    "ancestors": 100,
+    "edges": 34998,
+    "free_median": 5462.0,
+    "lab_frac": 0.01014799154334038,
+    "lab_median": 96.0,
+    "logspace_median": 35.78900471723503,
+    "n": 9460
+   }
+  }
+ },
+ "exec_path": {
+  "cora_lad": {
+   "adapter_med": 0.03134478299762122,
+   "c10": 96,
+   "c2": 96,
+   "calls_med": 2.0,
+   "cex_share_med": 0.453552217999298,
+   "parse_med": 0.014433718999498524,
+   "probe_med": 0.04403621100937016,
+   "runs": 96,
+   "solver_call_med": 0.02766256549512036,
+   "total_med_answered": 0.08889704350440297,
+   "unanswered": 0,
+   "unanswered_in_cex": 0,
+   "wrong": 0
+  },
+  "cora_load": 0.015652779999072663,
+  "cora_raw_bare": {
+   "process": 0.012718472993583418,
+   "search": 0.003148
+  },
+  "cora_raw_root": {
+   "process": 0.010813612010679208,
+   "search": 0.002653
+  },
+  "cora_resident": {
+   "adapter_med": 0.0008651509985737502,
+   "c10": 91,
+   "c2": 91,
+   "calls_med": 2,
+   "cex_share_med": 0.5618729096989966,
+   "parse_med": 0.017910274989844766,
+   "probe_med": 8.288399840239435e-05,
+   "runs": 96,
+   "solver_call_med": 0.0003775,
+   "total_med_answered": 0.0018720339867286384,
+   "unanswered": 5,
+   "unanswered_in_cex": 1,
+   "wrong": 0
+  },
+  "cora_resident_miss": 5,
+  "cora_resident_miss_lad10": 5,
+  "cora_resident_miss_sat10": 5,
+  "cora_sat": {
+   "adapter_med": 0.07256870398850879,
+   "c10": 96,
+   "c2": 96,
+   "calls_med": 2.0,
+   "cex_share_med": 0.44364248968124387,
+   "parse_med": 0.015676149501814507,
+   "probe_med": 0.023893881996627897,
+   "runs": 96,
+   "solver_call_med": 0.021737159506301396,
+   "total_med_answered": 0.12365112650149968,
+   "unanswered": 0,
+   "unanswered_in_cex": 0,
+   "wrong": 0
+  },
+  "pubmed_lad": {
+   "adapter_med": 0.2968746800106601,
+   "c10": 96,
+   "c2": 4,
+   "calls_med": 2.0,
+   "cex_share_med": 0.47432691435439944,
+   "parse_med": 0.0458182585061877,
+   "probe_med": 1.2107106309995288,
+   "runs": 96,
+   "solver_call_med": 1.257076085996232,
+   "total_med_answered": 2.965897889996995,
+   "unanswered": 0,
+   "unanswered_in_cex": 0,
+   "wrong": 0
+  },
+  "pubmed_load": 0.030233027006033808,
+  "pubmed_raw_bare": {
+   "process": 0.38927180800237693,
+   "search": 0.077005
+  },
+  "pubmed_raw_root": {
+   "process": 0.37268465300439857,
+   "search": 0.074985
+  },
+  "pubmed_resident": {
+   "adapter_med": 0.007242502499699122,
+   "c10": 80,
+   "c2": 78,
+   "calls_med": 2.0,
+   "cex_share_med": 0.5371395346285281,
+   "parse_med": 0.04570772050647065,
+   "probe_med": 0.00010157100041396916,
+   "runs": 96,
+   "solver_call_med": 0.0043275,
+   "total_med_answered": 0.01673901100002695,
+   "unanswered": 16,
+   "unanswered_in_cex": 4,
+   "wrong": 0
+  },
+  "pubmed_resident_miss": 16,
+  "pubmed_resident_miss_lad10": 16,
+  "pubmed_resident_miss_sat10": 16,
+  "pubmed_sat": {
+   "adapter_med": 1.006147317995783,
+   "c10": 96,
+   "c2": 74,
+   "calls_med": 2.0,
+   "cex_share_med": 0.49989347532868206,
+   "parse_med": 0.0585040529986145,
+   "probe_med": 0.13674795300175902,
+   "runs": 96,
+   "solver_call_med": 0.18350504849513527,
+   "total_med_answered": 1.413028689501516,
+   "unanswered": 0,
+   "unanswered_in_cex": 0,
+   "wrong": 0
+  }
+ },
+ "hard": {
+  "asp_audit": {
+   "asp_answered_on_empty": 0,
+   "asp_runs": 1008,
+   "asp_runs_on_empty": 88,
+   "empty_tasks": 44,
+   "signature_runs": 0
+  },
+  "fm": {
+   "correct": 6,
+   "unanswered": 1,
+   "wrong": 315
+  },
+  "fm_answered": 941,
+  "fm_by_set": {
+   "SU": {
+    "correct": 4,
+    "wrong": 60
+   },
+   "SUV": {
+    "correct": 2,
+    "unanswered": 1,
+    "wrong": 53
+   },
+   "SV": {
+    "wrong": 202
+   }
+  },
+  "fm_runs": 1008,
+  "fm_unknown_runs": 322,
+  "fm_wrong": 315,
+  "forced": 101,
+  "reach": {
+   "SU": 32,
+   "SUV": 28,
+   "SV": 101
+  },
+  "table_decided": 113,
+  "tasks": 504,
+  "unknown": 161
+ },
+ "hardx": {
+  "asp_audit": {
+   "asp_answered_on_empty": 0,
+   "asp_runs": 0,
+   "asp_runs_on_empty": 0,
+   "empty_tasks": 8,
+   "signature_runs": 0
+  },
+  "fm": {
+   "unanswered": 30
+  },
+  "fm_answered": 1,
+  "fm_by_set": {
+   "SU": {
+    "unanswered": 4
+   },
+   "SUV": {
+    "unanswered": 6
+   },
+   "SV": {
+    "unanswered": 20
+   }
+  },
+  "fm_runs": 68,
+  "fm_unknown_runs": 30,
+  "fm_wrong": 0,
+  "forced": 20,
+  "reach": {
+   "SU": 4,
+   "SUV": 6,
+   "SV": 20
+  },
+  "table_decided": 13,
+  "tasks": 68,
+  "unknown": 30
+ },
+ "hprd": {
+  "asp_audit": {
+   "asp_answered_on_empty": 0,
+   "asp_runs": 400,
+   "asp_runs_on_empty": 0,
+   "empty_tasks": 0,
+   "signature_runs": 0
+  },
+  "fm": {
+   "wrong": 170
+  },
+  "fm_answered": 400,
+  "fm_by_set": {
+   "SV": {
+    "wrong": 170
+   }
+  },
+  "fm_runs": 400,
+  "fm_unknown_runs": 170,
+  "fm_wrong": 170,
+  "forced": 85,
+  "reach": {
+   "SV": 85
+  },
+  "table_decided": 0,
+  "tasks": 200,
+  "unknown": 85
+ },
+ "hprdx": {
+  "asp_audit": {
+   "asp_answered_on_empty": 0,
+   "asp_runs": 384,
+   "asp_runs_on_empty": 0,
+   "empty_tasks": 0,
+   "signature_runs": 0
+  },
+  "fm": {
+   "wrong": 160
+  },
+  "fm_answered": 384,
+  "fm_by_set": {
+   "SV": {
+    "wrong": 160
+   }
+  },
+  "fm_runs": 384,
+  "fm_unknown_runs": 160,
+  "fm_wrong": 160,
+  "forced": 80,
+  "reach": {
+   "SV": 80
+  },
+  "table_decided": 0,
+  "tasks": 192,
+  "unknown": 80
+ }
+}

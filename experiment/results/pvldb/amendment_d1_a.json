@@ -1,0 +1,16 @@
+{
+ "record": "Amendment D1-A",
+ "written_utc": "2026-12-03T11:45:28Z",
+ "reason": "The registered probe showed that one LAD adapter call on a one-role pattern takes about 1.2 s on PubMed, 1.1 s of it inside the LAD2025 process. An unrecorded exploratory run then suggested that most of it is spent before search. This amendment adds a recorded raw probe: the LAD2025 process on a two-vertex pattern, without the adapter domain file, on the bare host and on the host with the adapter universal root vertex, 5 repetitions each, reporting process wall time and the search time LAD2025 prints.",
+ "written_after": [
+  "registered probe (exec_path_probe.json)",
+  "all 576 registered runs (exec_path.jsonl)",
+  "one exploratory unrecorded raw run"
+ ],
+ "hashes": {
+  "diagnostic/exec_path.py": "660f334b70988da5f55f8d379828627b086e5d9f161be6a5a32af3e4f8271aeb",
+  "results/pvldb/design_d1.json": "396b0140e6592f940ffa67a20a89a62d7e536b2ec82d654cb31ddb069a07344d",
+  "results/pvldb/exec_path.jsonl": "c01ce09c475b3691d0b6b0351067ce736e17bde7bc6b67916c629817a17fdd41",
+  "results/pvldb/exec_path_probe.json": "be142c5ee487bb0ab0e8ffa159040297ea75f1b5dc6ce8d7e0229b9f3f8696f5"
+ }
+}

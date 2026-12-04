@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{Runtime failures, scored as unanswered. Frozen: killed by a signal / other error. D2: solver-process failures / runs (memory exhaustion on the 3.9\,GB VM).}
+\label{tab:errors}
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Frozen stage records} & \\
+Method & Hard & HPRD & HPRD-X & Cite & D2\\
+\midrule
+LAD & 0/0 & 0/0 & 0/0 & 0/0 & 0/1295\\
+Glasgow & 0/0 & 0/0 & 0/0 & 0/0 & 39/1088\\
+Glasgow-staged & 55/0 & 0/0 & 0/0 & 35/0 & 146/1423\\
+CP-SAT & 0/0 & 0/0 & 0/0 & 0/0 & 0/1541\\
+Trad-CP & 0/0 & 0/0 & 0/0 & 0/0 & 0/1088\\
+Enum-Glasgow & 166/0 & 0/0 & 0/0 & 0/0 & 58/1088\\
+Enum-VF2 & 0/0 & 0/0 & 0/0 & 0/0 & 0/1088\\
+ASP-cautious & 0/0 & 0/0 & 0/0 & 0/0 & 0/1088\\
+SAT & 0/0 & 0/0 & 0/0 & 0/0 & 0/1466\\
+First-match & 0/0 & 0/0 & 0/0 & 0/0 & 0/1088\\
+\bottomrule
+\end{tabular*}
+\end{table}

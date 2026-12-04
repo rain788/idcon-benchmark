@@ -1,0 +1,50 @@
+{
+  "experiment": "D6: workstation rerun of every method, engine-reported times, recent matchers, database formulations and configurations, Neo4j, IdCon-IFC-L, closure of open reference negatives",
+  "written_before_runs": true,
+  "motivation": "Reviews of the PVLDB submission: rerun the main comparison on a regular machine (>= 16 GB, multi-core, one thread per run); separate attachment from search by measured times instead of the probe-based Net metric; rank the Sun & Luo matcher with its host conversion timed; add recent subgraph matchers; give database engines more memory and threads, alternative query formulations, profile evidence and a mainstream graph database; add a real requirement workload with larger patterns; report confidence intervals.",
+  "machine": {
+    "host": "Intel Core i7-14700KF (8 performance + 12 efficiency cores, 28 threads), 32 GB, Windows 11 Pro",
+    "environment": "WSL2 Ubuntu 22.04.5, kernel 6.6.87.1-microsoft-standard-WSL2, 28 logical CPUs, 16 GB (WSL default: half of the host memory), 4 GB swap",
+    "python": "3.10.12 venv with the wheels of third_party/wheels_linux (ortools 9.15.6755, python-sat 1.9.dev25, kuzu 0.11.3, duckdb 1.5.6, clingo 5.8.3, networkx 3.4.2, numpy 2.2.6, scipy 1.15.3) plus neo4j driver 6.4.1, psutil 7.2.2, ifcopenshell",
+    "binaries": "the D2 binaries of third_party/build (LAD2025 adapted, Glasgow 01ef6ca, CaDiCaL, Sun & Luo IdConDriver, ASDMatch and CEMR adapted in stage 1); LAD2025 rebuilt as third_party/build/lad2025_timed by third_party/lad2025_src/make_timed.py (adds one line with three wall-clock times, nothing else)",
+    "workers": "4 benchmark workers side by side (phases A, B, C, R1, R2, DB1), each a separate process holding a disjoint share of hosts; DB4 and N run alone. Every engine process and library call is single-threaded except the DB4 configurations (4 threads) and the Neo4j server's own background threads."
+  },
+  "suites": {
+    "scored": ["idcon_hard (504; search-required core 391)", "idcon_hard_x (72)", "idcon_hprd (200)", "idcon_hprd_x (192)", "idcon_cite (192)", "idcon_ifc (1012)", "idcon_ifc_l (new, below)"],
+    "test_split": "idcon_hprd_h (200)",
+    "hidden_split": "idcon_hard_h is not run by this process (maintainers only)"
+  },
+  "new_suite_idcon_ifc_l": {
+    "generator": "src/external_ifc_l.py (same two IFC models as IdCon-IFC; adds openings from geometrically paired virtual space boundaries; anchors = rooms with a finite connector distance d(X) to a stair)",
+    "families": {"route": "X - c1 - s1 - ... - c_h - s_h, h = d(X), 2h+1 roles; checked connectors: width", "route_rated": "route plus one wall per intermediate space, 3h roles; checked walls: fire rating, connectors: width"},
+    "references": "src/ifc_l_references.py: exhaustive enumeration of every identity (cap 10,000,000 identities; a capped task keeps its label only if the states seen force Unknown); the independent CNF/DRAT check of independent/ re-derives every task",
+    "no_solver_in_generation": true
+  },
+  "methods": {
+    "main_2s": ["lad_state", "glasgow", "glasgow_staged", "whole_cp", "traditional_cp", "first_match", "enum_glasgow", "enum_nx", "asp_cautious", "sat_cadical", "sat_incremental", "sunluo", "asdmatch", "cemr", "kuzu_cypher", "duckdb_sql"],
+    "sunluo": "Sun & Luo framework, D3 driver with GQL refinement, RI order, LFTJ to the first embedding; one process per query; the host is converted into the framework's file format inside the timer of every run; metric edges unsupported (no answer)",
+    "asdmatch_cemr": "stage-1 adapters (src/recent_baselines.py) with the task's unary domains intersected in; scope ASDMatch <= 30 roles, CEMR <= 15 roles; outside it no answer",
+    "neo4j": ["neo4j_cypher (D4 Cypher text)", "neo4j_pruned (injectivity only for pairs of possibly overlapping domains)"],
+    "database_formulations_DB1": ["kuzu_pruned", "kuzu_seeded (chain of MATCH ... WITH from the smallest domain)", "duckdb_pruned", "duckdb_pgq (DuckPGQ GRAPH_TABLE MATCH, if the community extension installs)"],
+    "database_configurations_DB4": ["kuzu_4t", "kuzu_4t_pruned", "duckdb_4t", "duckdb_4t_pruned (4 threads, 8 GB buffer pool / memory limit)"]
+  },
+  "phases": {
+    "A": "2 s, every main_2s method on every task of every scored suite and the test split",
+    "N": "2 s, neo4j_cypher on every task; neo4j_pruned on the database task set",
+    "B": "10 s, every (task, method) unanswered in A for lad_state, glasgow, glasgow_staged, whole_cp, traditional_cp, sat_cadical, sat_incremental, sunluo, asdmatch, cemr (excluding out-of-scope runs); for kuzu_cypher, duckdb_sql and neo4j_cypher a seeded sample of 24 timed-out runs per suite",
+    "C": "60 s, IdCon-Hard and IdCon-Hard-X runs unanswered in B for lad_state, glasgow_staged, whole_cp, sat_cadical, sat_incremental, sunluo",
+    "R1_R2": "two repeats of A for lad_state, glasgow_staged, whole_cp, sat_cadical, sat_incremental on IdCon-Hard, -HPRD, -HPRD-X, -Cite",
+    "DB1_DB4": "2 s, database task set: IdCon-HPRD, -HPRD-X, -Cite, -IFC-L and one seeded task per IdCon-Hard ancestor (72)",
+    "PROFILE": "diagnostic/db_profile.py: EXPLAIN / EXPLAIN ANALYZE (DuckDB), EXPLAIN / PROFILE (Kuzu, Neo4j) on seeded samples of runs that timed out or failed in A, with a 60 s cap; Kuzu planner failures re-posed in every formulation with the error text recorded",
+    "REF": "closure of the reference negatives that no second engine or DRAT proof confirmed (IdCon-Hard 8, -Hard-X 1, -HPRD-X 1): Glasgow and the independent CNF/DRAT check with 3,600 s each, in a process that reads no prediction",
+    "IDS": "statistics of public IDS rule sets (buildingSMART IDS 1.0 examples and test cases; TU Wien IDS dataset for code compliance checking, CC BY 4.0): roles per specification = 1 + partOf facets"
+  },
+  "timing": "As D2: the timer starts after the task JSON is parsed; database servers and the Neo4j store are prepared outside it, their load time recorded. Engine-reported times are recorded per process: LAD2025 load/init/search wall time, Glasgow runtime/search_time, Sun & Luo load/filter/table/search; adapter time = run time minus engine process time.",
+  "analysis": {
+    "main_table": "A + B + C on the workstation replace the D2 table; D2 and the frozen stage runs move to the extended version",
+    "uncertainty": "ancestor-level percentile bootstrap (10,000 resamples, seed 20261205) for correct counts and PAR-2; paired ancestor bootstrap of PAR-2 differences between methods; a ranking statement is made only where the 95% interval of the difference excludes 0",
+    "net_metric": "dropped; replaced by the measured split of run time into adapter, engine start-up and load, and engine-reported search",
+    "soundness": "any certified outcome that contradicts a reference makes a method unsound (unranked); every witness is replayed"
+  },
+  "deviations": "recorded as amendments (amendment_d6_*.json) and in d6_orchestrate.log; records are not rewritten"
+}

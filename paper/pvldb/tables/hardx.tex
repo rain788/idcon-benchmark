@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{IdCon-Hard-X (stage-3 VM, 8\,GB; repeat~0): correct runs within 2, 10 and 60\,s, cumulative over reruns (-- not run). OOM: runs ended by the out-of-memory killer / runs.}
+\label{tab:hardx}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr}
+\toprule
+Method (68 tasks) & 2\,s & 10\,s & 60\,s & OOM\\
+\midrule
+LAD & 1 & 30 & 64 & 0/186\\
+Glasgow & 1 & 29 & -- & 20/144\\
+Glasgow-staged & 15 & 33 & 46 & 26/183\\
+CP-SAT & 5 & 11 & -- & 0/144\\
+Enum-Glasgow & 1 & 4 & -- & 0/144\\
+SAT & 2 & 2 & 40 & 0/214\\
+First-match & 1 & 35 & -- & 0/144\\
+\midrule
+VBS unanswered & 49 & 23 & 3 & \\
+\bottomrule
+\end{tabular*}
+\end{table}

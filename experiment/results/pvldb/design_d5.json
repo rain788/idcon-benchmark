@@ -1,0 +1,55 @@
+{
+ "record": "D5: IdCon-IFC, requirement checks with real observations on two public building models",
+ "written_utc": "2026-12-04T13:10:43Z",
+ "status": "post hoc; requested in the second review (a data source with real observation semantics). The authors inspected the two models (classes, relationships, property sets) to choose the rules before writing this record; the suite was generated and its references computed by enumeration to check that the importer works; no method was run on it before this record (smoke tests of the D4 adapters on 72 tasks in another environment, not recorded).",
+ "sources": {
+  "repository": "https://github.com/buildingsmart-community/Community-Sample-Test-Files",
+  "commit": "31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08",
+  "licence": "CC BY 4.0 (attribution: BSI (2020) Duplex Apartment Test Files / Medical-Dental Test Files, buildingSMART International)",
+  "files": {
+   "Duplex_A_20110907.ifc": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed",
+   "Clinic_Architectural.ifc": "2ac970ce065ecac4e0c9e5f453a257169e90d0067f419b7e33533a64ef837880"
+  }
+ },
+ "host": "entities: spaces, doors, windows, walls (IfcWall incl. standard case, IfcCurtainWall); edges: physical IfcRelSpaceBoundary (space-element), opening fill/void (door or window - wall), IfcRelConnectsPathElements (wall-wall)",
+ "patterns": {
+  "door_width": "X-d-n; checked d: OverallWidth >= 0.9 m S, < 0.9 m V, missing U",
+  "fire_separation": "X-w-c, X-d-c, d-w with c a corridor; checked w: Pset_WallCommon.FireRating >= 1 h S, < 1 h V, missing or unparsable U; checked d: width",
+  "egress": "X-d1-c-d2-s with c a corridor and s a stair space; checked d1, d2: width",
+  "alarm_zone": "X-d-n (Clinic only); checked n: PSet_Revit_Other.FireAlarmZoneName equal to X's S, different V, missing U",
+  "corridor_names": {
+   "duplex": [
+    "Hallway",
+    "Foyer"
+   ],
+   "clinic": [
+    "CORRIDOR"
+   ]
+  },
+  "stair_names": {
+   "duplex": [
+    "Stair"
+   ],
+   "clinic": [
+    "STAIR"
+   ]
+  },
+  "anchors": "every space with a physical boundary to a door (structural rule, no solver)"
+ },
+ "tasks": 1012,
+ "ancestors": "one per (model, anchor space)",
+ "references": "exhaustive enumeration of all identities by ifc_references.py (no adapter, no solver); independent check of every task by independent/idcheck.py (CaDiCaL, DRAT proofs for negatives, drat-trim 2e3b2dc)",
+ "runs": "every D2 method and the three D4 methods on the D2 machine (design record D4, passes A and B); the D3 matcher, four arms",
+ "analysis": [
+  "identities per task (multiplicity), divergent and forced tasks, tasks reaching U from missing properties",
+  "first-match errors under the six two-query engines' first witnesses",
+  "per method: correct at 0.5-10 s, PAR-2, failures",
+  "labels under homomorphic semantics (D4)"
+ ],
+ "hashes": {
+  "src/external_ifc.py": "814a978223c5e8f062fbd9738659fb01bf44dab6529ebf9188ac887be08baadc",
+  "src/ifc_references.py": "0d9868a8a0cc6900bf3cd063f7184e12ff21436597c366c5836a490eddb797d8",
+  "tools/fetch_ifc.sh": "7cf3e41da17e228ccfa6cf2c3f8a0ca9ef04fa72e36db0ad1ab4b82156f12cf7"
+ },
+ "data_hashes_file": "data/processed/idcon_ifc/input_hashes.json"
+}

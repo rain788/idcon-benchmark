@@ -1,0 +1,97 @@
+diff -ru -x build -x .git -x '*.pdf' sm_orig/configuration/config.h sm/configuration/config.h
+--- sm_orig/configuration/config.h	2026-12-03 16:52:39.396418076 +0000
++++ sm/configuration/config.h	2026-12-03 16:52:39.469703988 +0000
+@@ -9,7 +9,7 @@
+ /**
+  * Set the maximum size of a query graph. By default, we set the value as 64.
+  */
+-#define MAXIMUM_QUERY_GRAPH_SIZE 64
++#define MAXIMUM_QUERY_GRAPH_SIZE 128
+ 
+ /**
+  * Setting the value as 1 is to (1) enable the neighbor label frequency filter (i.e., NLF filter); and (2) enable
+diff -ru -x build -x .git -x '*.pdf' sm_orig/matching/CMakeLists.txt sm/matching/CMakeLists.txt
+--- sm_orig/matching/CMakeLists.txt	2026-12-03 16:52:39.396815507 +0000
++++ sm/matching/CMakeLists.txt	2026-12-03 16:59:00.795967362 +0000
+@@ -24,4 +24,6 @@
+ 
+ add_executable(EdgeListConverter.out EdgeListToCSR.cpp)
+ add_executable(ReassignLabel ReassignLabel.cpp)
+-add_executable(SelectEdge SelectEdge.cpp)
+\ No newline at end of file
++add_executable(SelectEdge SelectEdge.cpp)
++add_executable(IdConDriver.out IdConDriver.cpp FilterVertices.cpp BuildTable.cpp GenerateQueryPlan.cpp EvaluateQuery.cpp GenerateFilteringPlan.cpp)
++target_link_libraries(IdConDriver.out graph utility)
+diff -ru -x build -x .git -x '*.pdf' sm_orig/matching/EvaluateQuery.cpp sm/matching/EvaluateQuery.cpp
+--- sm_orig/matching/EvaluateQuery.cpp	2026-12-03 16:52:39.396838668 +0000
++++ sm/matching/EvaluateQuery.cpp	2026-12-03 16:59:18.518554580 +0000
+@@ -17,6 +17,9 @@
+ int *EvaluateQuery::temp_bsr_state2_ = nullptr;
+ #endif
+ 
++std::chrono::steady_clock::time_point EvaluateQuery::deadline_;
++bool EvaluateQuery::timed_out_;
++std::vector<ui> EvaluateQuery::found_;
+ #ifdef SPECTRUM
+ bool EvaluateQuery::exit_;
+ #endif
+@@ -306,8 +309,15 @@
+     exit_ = false;
+ #endif
+ 
++    timed_out_ = false;
++    found_.clear();
++    size_t ticks = 0;
+     while (true) {
+         while (idx[cur_depth] < idx_count[cur_depth]) {
++            if ((++ticks & 1023) == 0 && std::chrono::steady_clock::now() > deadline_) {
++                timed_out_ = true;
++                goto EXIT;
++            }
+             ui valid_idx = valid_candidate_idx[cur_depth][idx[cur_depth]];
+             VertexID u = order[cur_depth];
+             VertexID v = candidates[u][valid_idx];
+@@ -350,6 +360,7 @@
+                 vec_failing_set[cur_depth - 1] |= vec_failing_set[cur_depth];
+ #endif
+                 if (embedding_cnt >= output_limit_num) {
++                    found_.assign(embedding, embedding + max_depth);
+                     goto EXIT;
+                 }
+             } else {
+diff -ru -x build -x .git -x '*.pdf' sm_orig/matching/EvaluateQuery.h sm/matching/EvaluateQuery.h
+--- sm_orig/matching/EvaluateQuery.h	2026-12-03 16:52:39.396868061 +0000
++++ sm/matching/EvaluateQuery.h	2026-12-03 16:59:18.518221781 +0000
+@@ -5,6 +5,8 @@
+ #ifndef SUBGRAPHMATCHING_EVALUATEQUERY_H
+ #define SUBGRAPHMATCHING_EVALUATEQUERY_H
+ 
++#include <chrono>
++#include <vector>
+ #include "graph/graph.h"
+ #include "utility/QFliter.h"
+ #include <vector>
+@@ -68,6 +70,10 @@
+     static int* temp_bsr_state2_;
+ #endif
+ 
++    // IdCon (D3): wall-clock deadline and the first embedding found
++    static std::chrono::steady_clock::time_point deadline_;
++    static bool timed_out_;
++    static std::vector<ui> found_;
+ #ifdef SPECTRUM
+     static bool exit_;
+ #endif
+diff -ru -x build -x .git -x '*.pdf' sm_orig/matching/FilterVertices.h sm/matching/FilterVertices.h
+--- sm_orig/matching/FilterVertices.h	2026-12-03 16:52:39.396902075 +0000
++++ sm/matching/FilterVertices.h	2026-12-03 16:59:18.518736941 +0000
+@@ -49,7 +49,7 @@
+ 
+     static double computeCandidatesFalsePositiveRatio(const Graph *data_graph, const Graph *query_graph, ui **candidates,
+                                                           ui *candidates_count, std::vector<ui> &optimal_candidates_count);
+-private:
++public:  // IdCon D3: helpers used by the driver
+     static void allocateBuffer(const Graph* data_graph, const Graph* query_graph, ui** &candidates, ui* &candidates_count);
+     static bool verifyExactTwigIso(const Graph *data_graph, const Graph *query_graph, ui data_vertex, ui query_vertex,
+                                    bool **valid_candidates, int *left_to_right_offset, int *left_to_right_edges,
+Only in sm/matching: IdConDriver.cpp

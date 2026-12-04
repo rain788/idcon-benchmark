@@ -1,0 +1,12 @@
+# tests/test_minimal_cases.py on the diagnostic VM (2026-12-03T11:47:08Z); clingo is not installed on this VM, see tests_asp.txt
+case                        lad_state      glasgow glasgow_stag     whole_cp traditional_ enum_glasgow      enum_nx asp_cautious  sat_cadical  first_match
+anchor_outside_domain           EMPTY        EMPTY        EMPTY        EMPTY        EMPTY        EMPTY        EMPTY         skip        EMPTY        EMPTY   expected EMPTY
+empty_domain                    EMPTY        EMPTY        EMPTY        EMPTY        EMPTY        EMPTY        EMPTY         skip        EMPTY        EMPTY   expected EMPTY
+no_host_edge                    EMPTY        EMPTY        EMPTY        EMPTY        EMPTY        EMPTY        EMPTY         skip        EMPTY        EMPTY   expected EMPTY
+two_placements_S_V            UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN         skip      UNKNOWN    SATISFIES   expected UNKNOWN
+two_placements_S_U            UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN      UNKNOWN         skip      UNKNOWN    SATISFIES   expected UNKNOWN
+two_placements_S_S          SATISFIES    SATISFIES    SATISFIES    SATISFIES    SATISFIES    SATISFIES    SATISFIES         skip    SATISFIES    SATISFIES   expected SATISFIES
+two_placements_V_V           VIOLATES     VIOLATES     VIOLATES     VIOLATES     VIOLATES     VIOLATES     VIOLATES         skip     VIOLATES     VIOLATES   expected VIOLATES
+unique_placement_S          SATISFIES    SATISFIES    SATISFIES    SATISFIES    SATISFIES    SATISFIES    SATISFIES         skip    SATISFIES    SATISFIES   expected SATISFIES
+skipped (dependency not installed): ['asp_cautious']
+PASSED

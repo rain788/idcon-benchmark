@@ -1,0 +1,162 @@
+[
+ {
+  "host": "cora",
+  "root": false,
+  "rep": 0,
+  "process": 0.01486901700263843,
+  "lad_reported": 0.003148,
+  "n": 2708
+ },
+ {
+  "host": "cora",
+  "root": false,
+  "rep": 1,
+  "process": 0.012718472993583418,
+  "lad_reported": 0.000949,
+  "n": 2708
+ },
+ {
+  "host": "cora",
+  "root": false,
+  "rep": 2,
+  "process": 0.011125719000119716,
+  "lad_reported": 0.003299,
+  "n": 2708
+ },
+ {
+  "host": "cora",
+  "root": false,
+  "rep": 3,
+  "process": 0.01010587099881377,
+  "lad_reported": 0.004454,
+  "n": 2708
+ },
+ {
+  "host": "cora",
+  "root": false,
+  "rep": 4,
+  "process": 0.02263169299112633,
+  "lad_reported": 0.001097,
+  "n": 2708
+ },
+ {
+  "host": "cora",
+  "root": true,
+  "rep": 0,
+  "process": 0.01645889198698569,
+  "lad_reported": 0.002653,
+  "n": 2709
+ },
+ {
+  "host": "cora",
+  "root": true,
+  "rep": 1,
+  "process": 0.014611920996685512,
+  "lad_reported": 0.002919,
+  "n": 2709
+ },
+ {
+  "host": "cora",
+  "root": true,
+  "rep": 2,
+  "process": 0.010813612010679208,
+  "lad_reported": 0.002107,
+  "n": 2709
+ },
+ {
+  "host": "cora",
+  "root": true,
+  "rep": 3,
+  "process": 0.00974532299733255,
+  "lad_reported": 0.002287,
+  "n": 2709
+ },
+ {
+  "host": "cora",
+  "root": true,
+  "rep": 4,
+  "process": 0.010653224991983734,
+  "lad_reported": 0.002948,
+  "n": 2709
+ },
+ {
+  "host": "pubmed",
+  "root": false,
+  "rep": 0,
+  "process": 0.4455264150019502,
+  "lad_reported": 0.086235,
+  "n": 19717
+ },
+ {
+  "host": "pubmed",
+  "root": false,
+  "rep": 1,
+  "process": 0.3836077110026963,
+  "lad_reported": 0.06985,
+  "n": 19717
+ },
+ {
+  "host": "pubmed",
+  "root": false,
+  "rep": 2,
+  "process": 0.391152376003447,
+  "lad_reported": 0.077005,
+  "n": 19717
+ },
+ {
+  "host": "pubmed",
+  "root": false,
+  "rep": 3,
+  "process": 0.38562724900839385,
+  "lad_reported": 0.070186,
+  "n": 19717
+ },
+ {
+  "host": "pubmed",
+  "root": false,
+  "rep": 4,
+  "process": 0.38927180800237693,
+  "lad_reported": 0.078808,
+  "n": 19717
+ },
+ {
+  "host": "pubmed",
+  "root": true,
+  "rep": 0,
+  "process": 0.4091598700033501,
+  "lad_reported": 0.08471,
+  "n": 19718
+ },
+ {
+  "host": "pubmed",
+  "root": true,
+  "rep": 1,
+  "process": 0.3668915750022279,
+  "lad_reported": 0.069871,
+  "n": 19718
+ },
+ {
+  "host": "pubmed",
+  "root": true,
+  "rep": 2,
+  "process": 0.37268465300439857,
+  "lad_reported": 0.078029,
+  "n": 19718
+ },
+ {
+  "host": "pubmed",
+  "root": true,
+  "rep": 3,
+  "process": 0.37616957699356135,
+  "lad_reported": 0.074985,
+  "n": 19718
+ },
+ {
+  "host": "pubmed",
+  "root": true,
+  "rep": 4,
+  "process": 0.3687379889888689,
+  "lad_reported": 0.070029,
+  "n": 19718
+ }
+]

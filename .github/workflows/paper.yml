@@ -1,0 +1,31 @@
+name: build-paper
+on:
+  push:
+    branches: [main]
+    paths: ['paper/**', '.github/workflows/paper.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            IdCon_PVLDB.tex
+            IdCon_PVLDB_extended.tex
+          working_directory: paper/pvldb
+          latexmk_use_lualatex: false
+      - name: page report
+        run: |
+          sudo apt-get -qq install -y poppler-utils > /dev/null
+          for f in IdCon_PVLDB IdCon_PVLDB_extended; do pdfinfo paper/pvldb/$f.pdf | grep Pages | sed "s/^/$f /"; done | tee paper/pvldb/build_report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: |
+            paper/pvldb/IdCon_PVLDB.pdf
+            paper/pvldb/IdCon_PVLDB_extended.pdf
+            paper/pvldb/build_report.txt

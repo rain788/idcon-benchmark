@@ -1,0 +1,48 @@
+{
+ "record": "D1 execution-path diagnostic on IdCon-Cite (v1.3)",
+ "written_utc": "2026-12-03T11:31:07Z",
+ "status": "post hoc diagnostic: motivated by the per-host split of the frozen IdCon-Cite records (LAD answers every Cora run and no PubMed run at 2 s), which was known when this record was written; not part of any ranking; written before any run of this diagnostic",
+ "tasks": "all 192 IdCon-Cite tasks (released inputs, hashes checked by tools/rebuild_inputs.py: 192/192)",
+ "arms": {
+  "lad": "src/lad_baseline.diagnose_tables (unchanged adapter), solver processes timed",
+  "sat": "src/sat_baseline.diagnose_tables (unchanged adapter), solver processes timed",
+  "resident": "same two-query reduction and restrictions; host graph loaded once per host into an in-memory CSR index (diagnostic/resident_match.cpp, g++ -O2); per query only pattern, role domains and time limit are shipped"
+ },
+ "budget_s": 10.0,
+ "runs": "one run per task and arm; arms in a seeded random order per task; tasks in a seeded random order (seed 20261203); single process",
+ "measured": [
+  "parse: JSON read+parse (outside the benchmark timed call)",
+  "adapter: timed call minus solver processes",
+  "solver: wall time of solver processes / in-process query time for resident",
+  "calls",
+  "outcome"
+ ],
+ "analysis": [
+  "per host and arm: correct within 2 s and 10 s (outcome == reference and total <= budget)",
+  "medians of parse, adapter, solver per call over answered and unanswered runs",
+  "probe: one-role pattern, 5 repetitions per host and arm (fixed per-call cost); resident host load time",
+  "soundness: any answered outcome that differs from the reference is reported"
+ ],
+ "machine": {
+  "cpu": "Intel(R) Core(TM) i7-14700KF",
+  "vcpus": 2,
+  "mem_gb": 3.8,
+  "kernel": "6.8.0-149-generic",
+  "python": "3.10.12",
+  "note": "a VM on the authors' workstation; not the stage-1/2/3 machines; timings are compared only within this diagnostic"
+ },
+ "timestamp_note": "hash-stamped locally; not externally timestamped",
+ "hashes": {
+  "diagnostic/exec_path.py": "fc1f556da1f81ff167a4b27e5ac4d6bb385ad9c3a55dc6102693b06384a180a0",
+  "diagnostic/resident_match.cpp": "73372dac7eb98d0b966fa57d7eddf1e2fc756564dda199c79b23e5f8d456a33b",
+  "third_party/build/resident_match": "f6206020d98abcfc78f9618eb6f7ea850528e6deec1d3b5cee0a3a27779b16ea",
+  "src/lad_baseline.py": "7b5f94dc633742cb9139c0d1678bf2cf9cd0ad65ae4cf2cd47296bfd295e8ec8",
+  "src/sat_baseline.py": "ed709212902a45751eb84fae93fe2bcbd86d72034512e1e63f684dc8846d665c",
+  "independent/cnf_encoding.py": "6731f967bdb0945485c6625eb9101f726b1e76f2e2909f7fe301f87b23df76b8",
+  "src/hard_benchmark.py": "75ec54ef69d5c72f13b6829fd37fc9285848a10f631100127ed4061413237f92",
+  "third_party/build/lad2025/lad2025": "700597c182146fae40fe63e7473f0178132a962792c68de65f51eb6b0bb804fb",
+  "third_party/build/cadical": "b1d764981e11731c563baddcff384f8d128ea42b88b522edce0a5f1b53b69e89",
+  "data/processed/idcon_cite/manifest.json": "59b1f014dfd9eb72bd242ae1fe31ab163edfd88a3af2b19f7785084b93b27692",
+  "data/processed/idcon_cite/input_hashes.json": "42348da2bc78f6f1c80b6a34d3fc6ae0c845f421c2bfe2572d85338f7a690a5b"
+ }
+}

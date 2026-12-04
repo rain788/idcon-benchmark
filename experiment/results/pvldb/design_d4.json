@@ -1,0 +1,44 @@
+{
+ "record": "D4: database engines, incremental SAT, homomorphic semantics, run-to-run variance, the D3 matcher on IdCon-Hard plain, and a memory sensitivity rerun",
+ "written_utc": "2026-12-04T13:10:43Z",
+ "status": "post hoc; requested in the second review. Written after D2 and D3 results were known and before any D4 run. Smoke tests of the new adapters on 6-60 tasks per suite were run in another environment (the authors' cloud workspace) and not recorded; they showed that Kuzu fails on large patterns (planner error, buffer pool) and that both database engines time out on most HPRD and Cite tasks.",
+ "machine": "the D2 VM (Intel i7-14700KF host, 2 vCPUs, 3.9 GB, no swap); one process; nothing else running; resumable chunks of at most 170 s (as Amendment D2-A)",
+ "methods": {
+  "kuzu_cypher": "Kuzu 0.11.3 (pip wheel kept in third_party/wheels_linux), embedded graph database; host loaded once per host into an on-disk database by a resident server process outside the timer; each query of the reduction is one Cypher MATCH ... WHERE ... RETURN ... LIMIT 1 statement (unary domains and anchors as id predicates, injectivity as <> on non-adjacent role pairs, metric edges as distance predicates, the counterexample disjunction as one OR); buffer pool 1 GB, 1 thread; the server is killed at the budget",
+  "duckdb_sql": "DuckDB 1.5.6, the same pattern as SQL self-joins of an edge table with LIMIT 1 (the form of SQL/PGQ fixed-length patterns; the DuckPGQ extension could not be downloaded on the D2 machine); in-memory database per host loaded once by a resident server outside the timer; 1 thread, memory limit 1 GB; killed at the budget",
+  "sat_incremental": "the CNF of the SAT baseline loaded once into CaDiCaL 1.9.5 (python-sat 1.9.dev25) in a forked child; both queries solved under assumptions on the same solver; killed at the budget"
+ },
+ "runs": {
+  "probe": "per host, the three new methods on a one-role pattern (3 repetitions, median), and the D2 two-query methods and first-match on the IdCon-IFC hosts",
+  "pass_A": "2 s: the three new methods on every task of IdCon-Hard, -HPRD, -HPRD-X, -Cite and -IFC; every D2 method on IdCon-IFC (design record D5)",
+  "pass_B": "10 s: unanswered pass-A runs of sat_incremental (all suites) and of LAD, Glasgow-staged, CP-SAT and SAT on IdCon-IFC; for the database engines a seeded sample of 12 unanswered (budget) runs per suite and engine",
+  "variance": "two further 2 s repeats (R1, R2) of LAD, CP-SAT and SAT on every task of IdCon-HPRD, -HPRD-X and -Cite",
+  "sunluo": "the D3 driver (Sun-Luo framework, fixed RI order and LFTJ, 10 s): arm per-call + propagation on the IdCon-Hard plain tasks (no anchors or metric edges); all four arms on IdCon-IFC",
+  "order": "hosts in a seeded random order (seed 20261206), tasks in a seeded random order within a host, methods in a seeded random order per task"
+ },
+ "offline": {
+  "homomorphism": "labels under homomorphic semantics (no injectivity, no degree bound) for every task of IdCon-HPRD, -HPRD-X, -Cite and -IFC with sat_incremental.hom_labels, 60 s per task, witnesses replayed without injectivity; any machine (no timing)",
+  "memory": "every D2 run that ended as a memory failure after Amendment D2-D, rerun once at its own budget on a second machine with more memory (recorded in each row); a sensitivity analysis, never merged into single-machine tables"
+ },
+ "analysis": [
+  "per suite and new method: correct runs at 0.5, 1, 2 and 10 s, ancestor-equal PAR-2 at 2 s, net PAR-2 (2 s runs only, the D4 probe cost), failures by kind (timeout, engine error, memory)",
+  "stop phase of unanswered runs of the new methods",
+  "variance: per suite and method, PAR-2 and correct runs in D2, R1 and R2; whether the order of CP-SAT and SAT on IdCon-HPRD-X is the same in all three",
+  "homomorphism: per suite, assessed tasks whose label differs from the injective reference, by direction; undecided tasks reported",
+  "D3 matcher on IdCon-Hard plain: correct at 2 and 10 s, PAR-2; on IdCon-IFC: per arm",
+  "memory sensitivity: memory-failure runs answered correctly on the second machine, and whether counting them changes the single-machine leader of any suite"
+ ],
+ "soundness": "every certified answer compared with the references; every witness replayed (homomorphic witnesses without injectivity)",
+ "timestamp_note": "hash-stamped and pushed to the public repository before the first run; the repository keeps one commit, so the registration commit is named in the final record",
+ "hashes": {
+  "diagnostic/d4.py": "07e3641b97fa658b5ea6da167989576bd97e32c90e5a0742cf76deb79e66e05f",
+  "diagnostic/d4_offline.py": "6566518c6d2c99be8a328bfff222f0d0fbe2b79474760727b397cb19a6de6e73",
+  "src/graphdb_baselines.py": "c9bcb617586314758a82d7119bb0cb46723ff5c8a86f4ab64ed8088d92eb3a20",
+  "src/kuzu_baseline.py": "d96e6eb8c049e48bdcdd35dcc8818291a5a1d7ce81650cc8977a67750d149112",
+  "src/duckdb_baseline.py": "86755e3c3d2640833a41ff79c55485440714251402de37e7f89258f497aaf5d2",
+  "src/sat_incremental.py": "fe973a95a991c0eb25a320755fb56ea65eb2dae1509f5c52e6cea06de2b0fc76",
+  "independent/cnf_encoding.py": "963ddefb259a8a7ce79f80ce37bee653694b8d9d90f7168d33c7791f74087848",
+  "diagnostic/single_machine.py": "b7834bb82d46a9b528660bf124648e32ba5cb19890982f0db212e01f6b19abab",
+  "diagnostic/ablation.py": "1b14d850a4075ee39fbcfaa5902ac6f4d201e0c50de4d71c24cc6a881b6bfee6"
+ }
+}

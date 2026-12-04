@@ -1,0 +1,6 @@
+{
+ "record": "Amendment D2-D",
+ "written_utc": "2026-12-04T00:53:33Z",
+ "change": "One retry of failed runs in a fresh process. Found while analysing D2 (after pass B; outcomes known): 49 of the pass-B LAD runs on PubMed ended in a LAD2025 failure, while the same runs succeed when repeated alone (4 of 4 checked, with the default and with an unlimited stack). In the single D2 driver, earlier in-process runs (CP-SAT, Trad-CP, Enum-VF2, gadget construction) leave the driver's memory high on the 3.9 GB VM, so a solver process started later can fail for lack of memory depending on the run order. Every D2 run with reason runtime_error (pass A and pass B) is therefore rerun once, each in a fresh driver process, with the registered budget of its pass (diagnostic/retry_failures.py). In the analysis the retry replaces the failed record when it did not fail again; otherwise the failure stands and is reported as a memory failure. This is a post hoc change made with outcomes known; both the failed and the retried records are kept, and the paper reports how many failures the retry removed.",
+ "hashes": {"diagnostic/retry_failures.py": "d3a7660639ecc163410351513021b5887f6406dd76ef8f286d169f7af34eedb1"}
+}

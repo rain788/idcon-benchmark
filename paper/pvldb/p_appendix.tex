@@ -1,0 +1,21 @@
+\section{Experiments, Amendments and Deviations}
+\label{app:registration}
+The study ran as three benchmark stages and five diagnostic experiments, each fixed by a hash-stamped design record before its runs; the records and amendments are released. Result directories keep historical names because the hashes of the frozen records refer to them: \path{results/} holds stage~1, \path{results/revision_r1/} stage~2, \path{results/revision_r2/} stage~3, and \path{results/pvldb/} the experiments D1--D5. The technical report lists, for every analysis, when it was fixed and what was known then.
+
+\textbf{Stages.} Stage~1 built IdCon-Hard and IdCon-HPRD and ran LAD, Glasgow, CP-SAT, Trad-CP and first-match. Amendments: \textsf{decoy\_s} turned out to be decided by its tables and stayed as a control, with \textsf{focal\_v} added before any of its runs; three unresolved references were settled with a solver of the authors and re-settled without it in stage~2; Glasgow-staged was added after default Glasgow answered no IdCon-HPRD run. Stage~1 also ran two unpublished solvers of the authors, which the stage-2 record removed before any further run; they support no result here. Stage~2 re-queried every unconfirmed negative and added the enumeration and ASP methods, IdCon-HPRD-X and -HPRD-H, 10\,s reruns and embedding counts. Stage~3 (8\,GB VM, \calibRatio{} times slower than the stage-1 VM on IdCon-Hard) added IdCon-Hard-X, -Hard-H and -Cite, SAT, the independent check and 60\,s reruns.
+
+\textbf{D1--D3.} D1 timed LAD, SAT and a resident executor on IdCon-Cite, and its amendment added the bare LAD2025 probe. D2 is the single-machine rerun of the stage methods. The VM ends background processes, so D2 ran in resumable chunks of at most 172\,s (D2-A); the first attempts, with two workers and an unlimited stack, failed from memory exhaustion and were voided (D2-B); runs whose driver was killed twice count as memory failures (D2-C); after the results were known, every failed run was retried once in a fresh driver (D2-D): \smFailRecovered{} of \smFailFirst{} recovered. D3 is the residency $\times$ propagation ablation, fixed after D2's 2\,s pass.
+
+\textbf{D4 and D5.} D4 (database engines, SAT-inc, two repeats, homomorphic labels, the D3 matcher on IdCon-Hard plain and IdCon-IFC, and the memory rerun on an 8\,GB machine) and D5 (IdCon-IFC) were written after D1--D3 were known and pushed to the public repository before their first run. Amendment D4-A: the D2 Python environment with clingo no longer existed, so ASP-cautious failed on every IdCon-IFC task, and DuckDB spilled temporary files into a folder where they could not be deleted; clingo 5.8.3 was installed, DuckDB's temporary directory moved, and the 1,151 affected records were voided, kept apart and repeated.
+
+\section{Additional Results}
+\label{app:more}
+Table~\ref{tab:completion} gives completion at 0.5--10\,s, Table~\ref{tab:queries} the engine calls of each adapter, Table~\ref{tab:ifcmethods} the methods on IdCon-IFC, Table~\ref{tab:variance} the repeats and Table~\ref{tab:refs} results on fully confirmed references. \ifextended Appendix~\ref{app:extended}\else The extended version in the repository\fi{} adds IdCon-Hard-X, correct runs by label, runtime failures, IdCon-Hard by stratum and the frozen stage results with the machine of every column.
+
+\let\idconTable\table\let\endidconTable\endtable
+\renewenvironment{table}[1][]{\idconTable[H]}{\endidconTable}
+\input{tables/completion}
+\input{tables/queries}
+\input{tables/ifcmethods}
+\input{tables/variance}
+\input{tables/refs_fw}

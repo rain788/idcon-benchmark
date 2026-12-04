@@ -1,0 +1,21 @@
+{
+ "record": "D3 residency x propagation ablation on one database matcher",
+ "written_utc": "2026-12-03T21:45:10Z",
+ "status": "post hoc; requested in review (fix the search strategy on one matcher and switch host residency and propagation separately). Written after D2 pass A had completed and before any D3 run; a 6-task smoke test of the driver was run without recording results.",
+ "matcher": "Sun & Luo SubgraphMatching framework (SIGMOD 2020, MIT licence), upstream commit bcaa935c83709b0220e950634dbf5215ae2a526e, with the IdCon driver matching/IdConDriver.cpp and the changes in IDCON_CHANGES.diff (wall-clock deadline and first-embedding capture in LFTJ; private filter helpers made public; MAXIMUM_QUERY_GRAPH_SIZE 128). Built with third_party/subgraphmatching/build.sh (g++ -O3 -march=native).",
+ "fixed_in_every_arm": "candidate generation by the framework's LDF filter (one label: degree filter) intersected with the role domains; candidate-edge tables (BuildTable); RI order (query structure only); LFTJ enumeration stopped at the first embedding; the same two-query reduction and restrictions as the LAD adapter (1+|R_c| queries when the disjunction is split)",
+ "factors": {"residency": "percall: a new process loads the host file and builds the framework's graph for every query; resident: one process per host loads it once and answers every query over a pipe", "propagation": "off: no refinement; on: the framework's GQL global refinement (two rounds of pseudo-subgraph-isomorphism checks over the domain-restricted candidates) before enumeration"},
+ "tasks": "all tasks of IdCon-Cite (192), IdCon-HPRD (200) and IdCon-HPRD-X (192): connected query graphs without anchors or metric edges, which the framework does not support (IdCon-Hard is excluded)",
+ "budget_s": 10.0,
+ "runs": "one run per task and arm; tasks in a seeded random order (seed 20261205), arms in a seeded random order per task; one process; resumable chunks of at most 165 s; same VM as D1/D2, nothing else running",
+ "measured": ["outcome, end-to-end time", "per query: driver-reported load, filter, table, search time and candidate count; round trip", "resident host load time", "witness replay against the raw input"],
+ "analysis": ["per host and arm: correct within 2 s and 10 s, ancestor-equal PAR-2 at 2 s, median round trip per query", "unanswered runs split by existence / counterexample query", "soundness: answered outcomes that differ from the reference; witness replay failures"],
+ "timestamp_note": "hash-stamped locally; not externally timestamped",
+ "hashes": {
+  "diagnostic/ablation.py": "1b14d850a4075ee39fbcfaa5902ac6f4d201e0c50de4d71c24cc6a881b6bfee6",
+  "third_party/subgraphmatching/matching/IdConDriver.cpp": "392f69ea7c50972f92fb168808a43a22e9345b06c303fc4a0444a880e6e1f51e",
+  "third_party/subgraphmatching/matching/EvaluateQuery.cpp": "8a37b0edf06c545ef8734ca3f68abb946e60245fccc45bc756c176855dedc91b",
+  "third_party/subgraphmatching/IDCON_CHANGES.diff": "98dd3896daf1f2621238bf490d5570ee1d0c5c03853779c3a3bf210a81b6d875",
+  "third_party/build/subgraphmatching/IdConDriver.out": "4c279f88487f87d855176674a06fcbd0cd3e553a1c90eee57528ad84e45ce41e"
+ }
+}

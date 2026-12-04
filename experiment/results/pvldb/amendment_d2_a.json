@@ -1,0 +1,7 @@
+{
+ "record": "Amendment D2-A",
+ "written_utc": "2026-12-03T16:20:08Z",
+ "change": "Execution in resumable chunks. The VM sandbox ends every process when a shell call returns (found when the first background launch at 16:17Z ended after 384 of 532 probe rows). run_d2.sh now runs both workers under 'timeout 165' per call and is called repeatedly; a run cut by the chunk limit is not recorded and is rerun from the start in a later chunk, so no recorded run is affected. Probe rows written before this change were kept (each row is complete). Nothing else changes: tasks, methods, budgets, seeds, schedule and analysis are as registered.",
+ "written_before": "any pass-A run",
+ "hashes": {"diagnostic/run_d2.sh": "783bedb5df0cef10aca02654a1b96709a1d713e2901ab28d950e0490cdb8fb96", "diagnostic/single_machine.py": "64b0f07feae31db66506c018a4ed95c375b8417b4a4eeb136e8506c5f28ee175"}
+}

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{Methods on IdCon-IFC (one machine, 2\,s; 10\,s after a rerun). $^{\ast}$D3 matcher, as in Table~\ref{tab:single}.}
+\label{tab:ifcmethods}
+\centering\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr}
+\toprule
+Method (1012 tasks) & 2\,s & PAR-2 & Net & 10\,s\\
+\midrule
+LAD & 1012 & 38 & 2 & 1012\\
+Glasgow & 1012 & 63 & 26 & --\\
+Glasgow-staged & 1012 & 31 & 7 & 1012\\
+CP-SAT & 1012 & 8 & 1 & 1012\\
+Trad-CP & 1012 & 9 & 5 & --\\
+Enum-Glasgow & 1012 & 45 & -- & --\\
+Enum-VF2 & 1012 & 5 & -- & --\\
+ASP-cautious & 1012 & 143 & -- & --\\
+SAT & 1012 & 21 & 7 & 1012\\
+SAT-inc & 1012 & 106 & 57 & 1012\\
+K\`{u}zu (Cypher) & 1012 & 13 & 12 & --\\
+DuckDB (SQL) & 1012 & 5 & 4 & --\\
+First-match & 992 & 104 & 85 & --\\
+Sun--Luo$^{\ast}$ & 1012 & 6 & -- & 1012\\
+\bottomrule
+\end{tabular*}
+\end{table}

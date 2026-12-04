@@ -1,0 +1,39 @@
+{
+ "record": "D2 single-machine rerun of every benchmarked method",
+ "written_utc": "2026-12-03T16:17:05Z",
+ "status": "post hoc; motivated by review: stages 1-3 and D1 ran on different machines, SAT ran only on the slower stage-3 machine, and the 2 s ranking mixes per-call set-up with search. Written before any run of D2; the frozen stage records and their numbers are not changed.",
+ "machine": {"cpu": "Intel(R) Core(TM) i7-14700KF", "vcpus": 2, "mem_gb": 3.8, "swap_gb": 0, "kernel": "6.8.0-149-generic", "python": "3.10.12", "note": "the D1 VM; nothing else runs during D2 jobs; two benchmark workers on two vCPUs, as in stages 1-3"},
+ "suites": "IdCon-Hard (504 tasks incl. focal_v), IdCon-HPRD (200), IdCon-HPRD-X (192, inputs rebuilt from upstream and checked 192/192 against released hashes), IdCon-Cite (192). IdCon-Hard-X is excluded: its 16,384-entity hosts exceeded 8 GB on the stage-3 machine and cannot run in 3.8 GB.",
+ "methods": ["lad_state", "glasgow", "glasgow_staged", "whole_cp", "traditional_cp", "first_match", "enum_glasgow", "enum_nx", "asp_cautious", "sat_cadical"],
+ "passes": {"probe": "per host (72 Hard ancestors, HPRD, Cora, PubMed) and two-query method plus first-match: one-role pattern, no restriction, 3 repetitions, 10 s limit", "A": "2 s, every task and method, one repeat, seeded task order (seed 20261204), seeded method order per task", "B": "10 s, every (task, method) pair unanswered in pass A, methods lad_state, glasgow_staged, whole_cp, sat_cadical"},
+ "measured": ["end-to-end seconds of the benchmark call (timer starts after JSON parse, as in stages 1-3)", "each query of the two-query reduction: start, end, status (LAD, Glasgow, Glasgow-staged, Trad-CP, CP-SAT by wrapping their query function; SAT by its CaDiCaL processes)", "wall time of every solver process (LAD, Glasgow, SAT)", "outcome, certificate, reason, detail (runtime errors, return codes)"],
+ "analysis": [
+  "per suite and method: correct, wrong, unanswered at 2 s (pass A) and at 10 s (pass A answered or pass B); ancestor-equal PAR-2 at 2 s",
+  "net time: end-to-end seconds minus (number of queries started) x (probe median of that method on that host); ancestor-equal PAR-2 and correct runs at 2 s computed on net time from the longest run available (pass B when rerun)",
+  "unanswered two-query runs split by where they stopped: set-up before the first query, existence query, counterexample query, after both queries",
+  "runtime errors split by kind: killed by signal (out of memory), other errors; reported separately from budget exhaustion",
+  "rank agreement with the frozen stage-1/2/3 runs (repeat 0) per suite",
+  "soundness: certified outcomes that contradict the reference; witness replay"
+ ],
+ "environment": {"clingo": "5.8.3", "ortools": "9.15.6755", "networkx": "3.4.2", "numpy": "2.2.6", "note": "same versions as stages 2-3; installed from the released wheels plus clingo from PyPI into a fresh venv"},
+ "timestamp_note": "hash-stamped locally; not externally timestamped",
+ "hashes": {
+  "diagnostic/single_machine.py": "64b0f07feae31db66506c018a4ed95c375b8417b4a4eeb136e8506c5f28ee175",
+  "diagnostic/run_d2.sh": "8e7067001eb3e69ab11132696a54db13e918a909bc920e78b56c5852982f2552",
+  "src/hard_benchmark.py": "75ec54ef69d5c72f13b6829fd37fc9285848a10f631100127ed4061413237f92",
+  "src/lad_baseline.py": "7b5f94dc633742cb9139c0d1678bf2cf9cd0ad65ae4cf2cd47296bfd295e8ec8",
+  "src/glasgow_baseline.py": "62e226631d15a64453ac75d450c8df7478309bcd39049bcc67e1dce23b3fb17c",
+  "src/sat_baseline.py": "ed709212902a45751eb84fae93fe2bcbd86d72034512e1e63f684dc8846d665c",
+  "src/comparison_baselines.py": "5fdb653895f4b280f699605c7d9adfde7f6f4d25304a270ff1a07e6f654e4f0e",
+  "src/full_benchmark_methods.py": "533e262cf7bf59146eb3875f04a2d8713b464d0c2f614ab06849b37ecc3fdb12",
+  "src/revision_baselines.py": "ee15414d54ab6ddf27034e64eabc12728e9bbf968288690f4653f593f5b2f731",
+  "third_party/build/lad2025/lad2025": "700597c182146fae40fe63e7473f0178132a962792c68de65f51eb6b0bb804fb",
+  "third_party/build/glasgow_subgraph_solver": "b7adad911828208eb9d17052bbc2f33d40b8fd2c8f27e7737f49b20a58182e64",
+  "third_party/build/cadical": "b1d764981e11731c563baddcff384f8d128ea42b88b522edce0a5f1b53b69e89",
+  "data/processed/idcon_hard/manifest.json": "78559a25b9cfa83fea0b489d5f724aff2c18c556b982d47541713f9fdcc1167f",
+  "data/processed/idcon_hard/manifest_focal.json": "8ca0be5993851d311376fae34461b413eedaf0faf7c32d8d7ebc4df3a65fcd64",
+  "data/processed/idcon_hprd/manifest.json": "2fdb572079787120d33c94097a2bc256738ca46e14f4a92d15637a41f197494a",
+  "data/processed/idcon_hprd_x/manifest.json": "f72b78bed3e7e3abfdbc034aa3fb83bafba6f87ef68fdb858fde67a216684831",
+  "data/processed/idcon_cite/manifest.json": "59b1f014dfd9eb72bd242ae1fe31ab163edfd88a3af2b19f7785084b93b27692"
+ }
+}

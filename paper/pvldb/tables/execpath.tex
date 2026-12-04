@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Execution-path diagnostic D1 on IdCon-Cite (10\,s): correct runs, one-role probe, time outside solver processes, solver time per query (ms), share in counterexample queries.}
+\label{tab:execpath}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr}
+\toprule
+Host & Arm & 2\,s & 10\,s & Probe & Adapter & Per query & Cex\\
+\midrule
+Cora & LAD & 96 & 96 & 44.0 & 31 & 27.7 & 45\%\\
+ & SAT & 96 & 96 & 23.9 & 73 & 21.7 & 44\%\\
+ & Resident & 91 & 91 & 0.1 & 1 & 0.4 & 56\%\\
+\midrule
+PubMed & LAD & 4 & 96 & 1,210.7 & 297 & 1,257.1 & 47\%\\
+ & SAT & 74 & 96 & 136.7 & 1,006 & 183.5 & 50\%\\
+ & Resident & 78 & 80 & 0.1 & 7 & 4.3 & 54\%\\
+\bottomrule
+\end{tabular*}
+\end{table}

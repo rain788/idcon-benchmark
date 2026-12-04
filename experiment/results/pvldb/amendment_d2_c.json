@@ -1,0 +1,6 @@
+{
+ "record": "Amendment D2-C",
+ "written_utc": "2026-12-03T21:52:59Z",
+ "change": "Killed drivers. In pass B a run killed the benchmark driver itself (exit 137, SIGKILL from the out-of-memory killer; the in-process methods CP-SAT, Trad-CP and Enum-VF2 run inside the driver), which leaves no record, so the resumable job would retry the same run forever. single_machine.py now writes a marker before each run; a (task, method) pair whose driver was killed twice is recorded as unanswered with reason runtime_error and detail 'driver process killed by signal -9 twice (out of memory)', i.e. as a memory failure, reported with the other memory failures. No recorded run is changed. Pass-B runs before this amendment: 65 (none affected; the killed run had not been recorded).",
+ "hashes": {"diagnostic/single_machine.py": "b7834bb82d46a9b528660bf124648e32ba5cb19890982f0db212e01f6b19abab"}
+}

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{D3: residency $\times$ propagation on the Sun--Luo matcher (fixed RI order and LFTJ, 10\,s budget). Query: median round trip (ms); Unans.: existence/counterexample.}
+\label{tab:ablation}
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr}
+\toprule
+Host & Arm & 2\,s & 10\,s & PAR-2 & Query & Unans.\ (E/C)\\
+\midrule
+Cora (96) & per call & 92 & 92 & 192 & 4.5 & 4/0\\
+ & per call + prop. & 96 & 96 & 33 & 4.8 & 0/0\\
+ & resident & 92 & 92 & 181 & 0.9 & 4/0\\
+ & resident + prop. & 96 & 96 & 22 & 1.0 & 0/0\\
+\midrule
+PubMed (96) & per call & 83 & 87 & 605 & 18.4 & 6/3\\
+ & per call + prop. & 93 & 95 & 184 & 24.5 & 0/1\\
+ & resident & 83 & 87 & 585 & 8.4 & 6/3\\
+ & resident + prop. & 93 & 95 & 162 & 13.1 & 0/1\\
+\midrule
+HPRD (392) & per call & 392 & 392 & 21 & 7.7 & 0/0\\
+ & per call + prop. & 392 & 392 & 21 & 7.9 & 0/0\\
+ & resident & 392 & 392 & 4 & 1.2 & 0/0\\
+ & resident + prop. & 392 & 392 & 4 & 1.3 & 0/0\\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,50 @@
+% Figure 1 (vector, TikZ). Pattern Q, observed graph G with two embeddings, diagnosis.
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  v/.style={circle,draw=black!75,thick,fill=white,minimum size=7.2mm,inner sep=0pt,font=\sffamily\small},
+  e/.style={draw=black!70,thick},
+  g/.style={draw=black!40,thick},
+  lab/.style={font=\sffamily\bfseries\small,anchor=west},
+  st/.style={font=\sffamily\bfseries\small,text=white,minimum size=4.6mm,inner sep=0pt}]
+\definecolor{cS}{RGB}{56,142,60}\definecolor{cV}{RGB}{198,40,40}
+\definecolor{cB}{RGB}{33,102,172}\definecolor{cO}{RGB}{230,120,20}
+% headers
+\node[lab] at (-0.4,3.3) {(a) Pattern $Q$};
+\node[lab] at (3.05,3.3) {(b) Observed graph $G$};
+\node[lab] at (7.55,3.3) {(c) Diagnosis};
+\draw[black!30] (-0.4,3.0)--(2.7,3.0) (3.05,3.0)--(7.2,3.0) (7.55,3.0)--(11.2,3.0);
+% pattern
+\node[v] (r1) at (0,1.8) {$r_1$};
+\node[v] (r2) at (0.85,0.6) {$r_2$};
+\node[v] (r3) at (0,-0.6) {$r_3$};
+\node[v,double,double distance=1.2pt] (r) at (2.05,0.6) {$r$};
+\draw[e] (r1)--(r2) (r3)--(r2) (r2)--(r);
+% observed graph
+\node[v] (v1) at (3.95,0.6) {$v_1$};
+\node[v] (v2) at (5.0,0.6) {$v_2$};
+\node[v] (v3) at (6.05,0.6) {$v_3$};
+\node[v] (v4) at (4.5,1.9) {$v_4$};
+\node[v] (v5) at (4.5,-0.75) {$v_5$};
+\node[v] (v6) at (5.0,2.75) {$v_6$};
+\node[v] (v7) at (6.25,2.45) {$v_7$};
+\node[v] (v8) at (6.95,1.0) {$v_8$};
+\node[v] (v9) at (6.2,-0.95) {$v_9$};
+\node[v] (v10) at (5.1,-1.65) {$v_{10}$};
+\draw[e] (v1)--(v2) (v2)--(v3) (v2)--(v4) (v2)--(v5);
+\draw[g] (v4)--(v6) (v6)--(v7) (v7)--(v8) (v8)--(v9) (v9)--(v10) (v10)--(v5);
+\node[st,fill=cS,right=1pt of v4] {S};
+\node[st,fill=cV,right=1pt of v5] {V};
+% embeddings
+\draw[cB,very thick,rounded corners=10pt] (3.45,0.2)--(6.6,0.2)--(6.6,1.0)--(4.8,2.45)--(4.05,2.35)--(3.45,1.1)--cycle;
+\draw[cO,very thick,rounded corners=10pt] (3.35,1.05)--(6.45,1.05)--(6.45,0.25)--(4.85,-1.3)--(4.0,-1.25)--(3.35,-0.2)--cycle;
+\node[text=cB,font=\sffamily\small\itshape] at (3.35,1.95) {$y_1$};
+\node[text=cO,font=\sffamily\small\itshape] at (3.3,-0.85) {$y_2$};
+\draw[cB,thick,dashed,->,>=stealth] (r.north east) to[bend left=25] (v4.west);
+\draw[cO,thick,dashed,->,>=stealth] (r.south east) to[bend right=25] (v5.west);
+% diagnosis
+\node[draw=black!35,fill=black!5,rounded corners=3pt,align=center,font=\sffamily\small,text width=3.4cm] at (9.35,1.55)
+  {First match:\\\textbf{SATISFIES} or \textbf{VIOLATES}\\(depends on search order)};
+\node[draw=black!80,thick,rounded corners=3pt,align=center,font=\sffamily\small,text width=3.4cm] at (9.35,-0.05)
+  {Identity consensus:\\{\large\textbf{UNKNOWN}}};
+\node[font=\sffamily\footnotesize,text=black!60] at (9.35,-1.25) {no admissible embedding: \textbf{EMPTY}};
+\end{tikzpicture}}

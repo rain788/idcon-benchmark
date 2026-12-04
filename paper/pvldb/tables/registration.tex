@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\caption{Status of every reported analysis. S1-reg / S2-reg / S3-reg: fixed in the design record of stage 1, 2 or 3 before any run of that stage; S1-post / S2-post: decided after results of that stage; S3-post: decided after results and recorded in Amendment~5 of the stage-3 record; S3 A6/A7: amendments made during the stage-3 runs; D1/D2/D3-reg: fixed in the design record of that experiment before its runs. Known: whether results on the same suite were known when the analysis was fixed; an analysis fixed before a stage's runs but after earlier results on the same data protects less than a registration before any result.}
+\label{tab:registration}
+\centering\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.52\textwidth}llp{0.20\textwidth}}
+\toprule
+Analysis & Status & Known & Where\\
+\midrule
+2\,s comparison of LAD, Glasgow, CP-SAT, Trad-CP, First-match on Hard and HPRD (correct, wrong, PAR-2) & S1-reg & no & Table~\ref{tab:frozen}\\
+Reference procedure (LAD2025, Glasgow confirmation, CP-SAT fallback) & S1-reg & no & Section~\ref{sec:protocol}\\
+\textsf{focal\_v} added; \textsf{decoy\_s} kept in the scored set as a control & S1 (A1) & partly & Section~\ref{sec:bench}\\
+Glasgow-staged on Hard and HPRD & S1-post (A3) & yes & Table~\ref{tab:frozen} ($^\dagger$)\\
+Scenario and metadata priors; correct runs by label; 0.5/1\,s budgets; family and scenario tables; confirmed-subset results & S1-post & yes & Tables~\ref{tab:suites}, \xref{tab:budget}, \xref{tab:scenario}, \xref{tab:family}, \ref{tab:refs}\\
+Removal of the authors' solvers from the benchmark (Amendment 4) & S2-reg & yes & Appendix~\ref{app:registration}\\
+Enum-Glasgow, Enum-VF2, ASP-cautious on Hard and HPRD; all methods on HPRD-X; HPRD-H references & S2-reg & Hard, HPRD: yes & Table~\ref{tab:frozen}\\
+Reference re-check of unconfirmed negatives; re-settling the Amendment-2 tasks & S2-reg & yes & Section~\ref{sec:exact}, Table~\ref{tab:refs}\\
+10\,s reruns of unanswered pairs; per-call overhead on HPRD & S2-reg & yes & Table~\xref{tab:budget}\\
+First-match errors by reference label; embedding counts; soundness gate and PAR-10w; stratum bootstrap; learned prior; symmetry & S2-reg & Hard, HPRD: yes & Sections~\ref{sec:firstmatch}--\ref{sec:overall}\\
+Repeat agreement of outcomes & S2-post & yes & Section~\ref{sec:limits}\\
+IdCon-Hard-X, IdCon-Hard-H, IdCon-Cite: generation, runs at 2/10/60\,s, references, priors & S3-reg & no & Tables~\ref{tab:suites}, \ref{tab:hardx}\\
+SAT baseline on every suite & S3-reg & no & Tables~\ref{tab:frozen}, \ref{tab:hardx}\\
+60\,s reruns on IdCon-Hard; VBS at 2, 10 and 60\,s with and without Glasgow-staged & S3-reg & 2/10\,s: yes & Section~\ref{sec:overall}, Table~\ref{tab:hardx}\\
+Independent check with DRAT proofs; overhead decomposition on Hard; machine calibration & S3-reg & references: yes & Table~\ref{tab:negatives}, Appendix~\ref{app:registration}\\
+Independent check: lower limits, IdCon-Cite first, one IdCon-Hard-X task per ancestor (Amendment 6); every single-engine IdCon-Hard-X negative (Amendment 7; fixed after 4 check results and the Hard-X references) & S3 A6/A7 & partly & Table~\ref{tab:negatives}, Appendix~\ref{app:registration}\\
+\textsf{decoy\_s} and table-decided sensitivity; automorphism-corrected counts; ``not distinguishable'' strata; runtime errors; prior overlap & S3-post & yes & Section~\ref{sec:overall}, Table~\ref{tab:errors}; Sections~\ref{sec:firstmatch}, \ref{sec:overall}\\
+Three-rate decomposition of first-match errors; IdCon-Cite by host; candidate-domain widths; audit of frozen ASP-cautious runs for the adapter defect; search-required core & post hoc & yes & Tables~\ref{tab:firstmatch}, \ref{tab:negatives}; Section~\ref{sec:exact}\\
+Execution-path diagnostic D1 (LAD, SAT, resident; 192 Cite tasks; 10\,s; probes); raw LAD2025 probe (Amendment D1-A) & D1-reg, D1 A & per-host results: yes & Section~\ref{sec:reversal}\\
+Single-machine rerun D2: all methods, Hard/HPRD/HPRD-X/Cite, 2\,s and 10\,s reruns; per-call probes and net time; stop phase of unanswered runs; failures by kind; strata and labels on one machine (one worker, default stack: Amendments D2-A/B) & D2-reg & frozen results: yes & Tables~\ref{tab:single}, \ref{tab:phases}, \ref{tab:labels}, \ref{tab:strata-hard}, \ref{tab:errors}\\
+Residency $\times$ propagation ablation D3 on the Sun--Luo framework & D3-reg & D2 pass A: yes & Table~\ref{tab:ablation}\\
+Multiplicity on the task identity space; first-match bounds; reference provenance per suite; IdCon-HPRD-H released as a public test split & post hoc & yes & Tables~\ref{tab:firstmatch}, \ref{tab:negatives}, \ref{tab:suites}\\
+\bottomrule
+\end{tabular*}
+\end{table*}

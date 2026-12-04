@@ -1,0 +1,258 @@
+[
+ {
+  "host": "cora",
+  "arm": "lad",
+  "rep": 0,
+  "total": 0.038980408004135825,
+  "solver": 0.02675571499275975,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "sat",
+  "rep": 0,
+  "total": 0.028075833994080313,
+  "solver": 0.021161519005545415,
+  "calls": 2
+ },
+ {
+  "host": "cora",
+  "arm": "resident",
+  "rep": 0,
+  "total": 9.207699622493237e-05,
+  "solver": 8e-06,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "lad",
+  "rep": 1,
+  "total": 0.04403621100937016,
+  "solver": 0.03267560600943398,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "sat",
+  "rep": 1,
+  "total": 0.02545833299518563,
+  "solver": 0.018942547001643106,
+  "calls": 2
+ },
+ {
+  "host": "cora",
+  "arm": "resident",
+  "rep": 1,
+  "total": 7.274499512277544e-05,
+  "solver": 5e-06,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "lad",
+  "rep": 2,
+  "total": 0.04854481900110841,
+  "solver": 0.024258987003122456,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "sat",
+  "rep": 2,
+  "total": 0.02324486600991804,
+  "solver": 0.017262056993786246,
+  "calls": 2
+ },
+ {
+  "host": "cora",
+  "arm": "resident",
+  "rep": 2,
+  "total": 9.744700219016522e-05,
+  "solver": 6e-06,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "lad",
+  "rep": 3,
+  "total": 0.03882211800373625,
+  "solver": 0.027459245000500232,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "sat",
+  "rep": 3,
+  "total": 0.023893881996627897,
+  "solver": 0.01786680099030491,
+  "calls": 2
+ },
+ {
+  "host": "cora",
+  "arm": "resident",
+  "rep": 3,
+  "total": 8.288399840239435e-05,
+  "solver": 5e-06,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "lad",
+  "rep": 4,
+  "total": 0.056546733001596294,
+  "solver": 0.032547606009757146,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "sat",
+  "rep": 4,
+  "total": 0.02062374699744396,
+  "solver": 0.014648477983428165,
+  "calls": 2
+ },
+ {
+  "host": "cora",
+  "arm": "resident",
+  "rep": 4,
+  "total": 7.093200110830367e-05,
+  "solver": 5e-06,
+  "calls": 1
+ },
+ {
+  "host": "cora",
+  "arm": "resident_load",
+  "rep": 0,
+  "total": 0.015652779999072663,
+  "solver": null,
+  "calls": 0
+ },
+ {
+  "host": "pubmed",
+  "arm": "lad",
+  "rep": 0,
+  "total": 1.9727424819866428,
+  "solver": 1.8621372960042208,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "sat",
+  "rep": 0,
+  "total": 0.13558300099975895,
+  "solver": 0.04684171799453907,
+  "calls": 2
+ },
+ {
+  "host": "pubmed",
+  "arm": "resident",
+  "rep": 0,
+  "total": 0.00012184299703221768,
+  "solver": 3.2e-05,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "lad",
+  "rep": 1,
+  "total": 1.1799041839985875,
+  "solver": 1.069626910990337,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "sat",
+  "rep": 1,
+  "total": 0.13946048900834285,
+  "solver": 0.044205029000295326,
+  "calls": 2
+ },
+ {
+  "host": "pubmed",
+  "arm": "resident",
+  "rep": 1,
+  "total": 8.833600440993905e-05,
+  "solver": 2.1e-05,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "lad",
+  "rep": 2,
+  "total": 1.227357822994236,
+  "solver": 1.1208415299915941,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "sat",
+  "rep": 2,
+  "total": 0.1314546759967925,
+  "solver": 0.03669413799070753,
+  "calls": 2
+ },
+ {
+  "host": "pubmed",
+  "arm": "resident",
+  "rep": 2,
+  "total": 0.00010736699914559722,
+  "solver": 2.1e-05,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "lad",
+  "rep": 3,
+  "total": 1.2107106309995288,
+  "solver": 1.1057906770001864,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "sat",
+  "rep": 3,
+  "total": 0.13674795300175902,
+  "solver": 0.0470839539921144,
+  "calls": 2
+ },
+ {
+  "host": "pubmed",
+  "arm": "resident",
+  "rep": 3,
+  "total": 0.00010157100041396916,
+  "solver": 2.1e-05,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "lad",
+  "rep": 4,
+  "total": 1.1679931179969572,
+  "solver": 1.0652005649899365,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "sat",
+  "rep": 4,
+  "total": 0.1652641780092381,
+  "solver": 0.07573255599709228,
+  "calls": 2
+ },
+ {
+  "host": "pubmed",
+  "arm": "resident",
+  "rep": 4,
+  "total": 9.83119971351698e-05,
+  "solver": 2e-05,
+  "calls": 1
+ },
+ {
+  "host": "pubmed",
+  "arm": "resident_load",
+  "rep": 0,
+  "total": 0.030233027006033808,
+  "solver": null,
+  "calls": 0
+ }
+]

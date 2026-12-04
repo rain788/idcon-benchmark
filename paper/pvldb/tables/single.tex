@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\caption{Main results on one machine (D2 and D4; one run per task). 2\,s: correct runs; PAR-2: ancestor-equal, ms; Net: PAR-2 of the same 2\,s runs less the per-call probe cost; 10\,s: after a 10\,s rerun. Bold: best certified. $^{\ast}$D3 matcher (host-file conversion not timed), not ranked.}
+\label{tab:single}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrrr rrrr rrrr rrrr}
+\toprule
+ & \multicolumn{4}{c}{IdCon-Hard core (391)} & \multicolumn{4}{c}{IdCon-HPRD (200)} & \multicolumn{4}{c}{IdCon-HPRD-X (192)} & \multicolumn{4}{c}{IdCon-Cite (192)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(lr){14-17}
+Method & 2\,s & PAR-2 & Net & 10\,s & 2\,s & PAR-2 & Net & 10\,s & 2\,s & PAR-2 & Net & 10\,s & 2\,s & PAR-2 & Net & 10\,s\\
+\midrule
+LAD & 286 & \textbf{1,533} & \textbf{1,358} & 367 & 200 & 647 & \textbf{3} & 200 & 191 & 677 & \textbf{27} & 192 & 96 & 2,058 & 2,009 & 191\\
+Glasgow & 216 & 2,098 & 1,934 & -- & 13 & 3,861 & 3,781 & -- & 26 & 3,692 & 3,525 & -- & 63 & 2,948 & 2,906 & --\\
+Glasgow-staged & 252 & 1,722 & 1,657 & 303 & 175 & 955 & 788 & 197 & 149 & 1,229 & 1,085 & 188 & 76 & 2,659 & 2,631 & 99\\
+CP-SAT & 139 & 2,808 & 2,804 & 194 & 194 & 314 & 245 & 198 & 192 & \textbf{271} & 200 & 192 & 72 & 2,683 & 2,674 & 98\\
+Trad-CP & 122 & 3,005 & 3,002 & -- & 194 & 790 & 755 & -- & 188 & 782 & 746 & -- & 97 & 2,062 & 2,057 & --\\
+Enum-Glasgow & 41 & 3,609 & -- & -- & 190 & 1,420 & -- & -- & 115 & 2,374 & -- & -- & 59 & 2,944 & -- & --\\
+Enum-VF2 & 8 & 3,928 & -- & -- & 81 & 2,614 & -- & -- & 64 & 2,899 & -- & -- & 44 & 3,197 & -- & --\\
+ASP-cautious & 25 & 3,838 & -- & -- & 200 & 447 & -- & -- & 192 & 459 & -- & -- & 153 & 1,299 & -- & --\\
+SAT & 115 & 3,125 & 3,119 & 300 & 200 & \textbf{279} & 197 & 200 & 192 & 289 & 207 & 192 & 169 & 1,032 & 979 & 192\\
+\midrule
+SAT-inc & 121 & 3,068 & 3,043 & 322 & 200 & 325 & 211 & 200 & 192 & 335 & 221 & 192 & 182 & \textbf{848} & \textbf{692} & 192\\
+K\`{u}zu (Cypher) & 0 & 4,000 & 4,000 & -- & 0 & 4,000 & 4,000 & -- & 21 & 3,707 & 3,707 & -- & 10 & 3,856 & 3,856 & --\\
+DuckDB (SQL) & 0 & 4,000 & 4,000 & -- & 2 & 3,968 & 3,968 & -- & 2 & 3,974 & 3,974 & -- & 22 & 3,628 & 3,628 & --\\
+\midrule
+First-match & 217 & 2,035 & 1,968 & -- & 115 & 1,916 & 1,717 & -- & 112 & 1,885 & 1,682 & -- & 65 & 2,720 & 2,659 & --\\
+\midrule
+Sun--Luo$^{\ast}$ & -- & -- & -- & -- & 200 & 20 & -- & 200 & 192 & 21 & -- & 192 & 189 & 109 & -- & 191\\
+VBS unanswered & 63 & -- & 63 & 12 & 0 & -- & 0 & 0 & 0 & -- & 0 & 0 & 10 & -- & 10 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table*}

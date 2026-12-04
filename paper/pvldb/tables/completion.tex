@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\caption{Correct runs within 0.5, 1, 2 and 10\,s on one machine (10\,s only for methods rerun at 10\,s). Bold: most per column. $^{\ast}$As in Table~\ref{tab:single}.}
+\label{tab:completion}
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrrr rrrr rrrr rrrr}
+\toprule
+ & \multicolumn{4}{c}{IdCon-Hard core (391)} & \multicolumn{4}{c}{IdCon-HPRD (200)} & \multicolumn{4}{c}{IdCon-HPRD-X (192)} & \multicolumn{4}{c}{IdCon-Cite (192)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(lr){14-17}
+Method & 0.5 & 1 & 2 & 10 & 0.5 & 1 & 2 & 10 & 0.5 & 1 & 2 & 10 & 0.5 & 1 & 2 & 10\\
+\midrule
+LAD & 160 & \textbf{213} & \textbf{286} & \textbf{367} & 1 & 191 & \textbf{200} & \textbf{200} & 2 & 180 & 191 & \textbf{192} & \textbf{96} & 96 & 96 & 191\\
+Glasgow & 122 & 177 & 216 & -- & 0 & 0 & 13 & -- & 0 & 0 & 26 & -- & 25 & 44 & 63 & --\\
+Glasgow-staged & \textbf{169} & 210 & 252 & 303 & 133 & 139 & 175 & 197 & 127 & 131 & 149 & 188 & 41 & 56 & 76 & 99\\
+CP-SAT & 71 & 100 & 139 & 194 & 192 & 192 & 194 & 198 & 174 & 186 & \textbf{192} & \textbf{192} & 48 & 63 & 72 & 98\\
+Trad-CP & 52 & 80 & 122 & -- & 94 & 142 & 194 & -- & 88 & 139 & 188 & -- & 95 & 95 & 97 & --\\
+Enum-Glasgow & 35 & 41 & 41 & -- & 0 & 27 & 190 & -- & 0 & 27 & 115 & -- & 34 & 52 & 59 & --\\
+Enum-VF2 & 6 & 6 & 8 & -- & 47 & 64 & 81 & -- & 29 & 46 & 64 & -- & 28 & 35 & 44 & --\\
+ASP-cautious & 0 & 0 & 25 & -- & 144 & \textbf{200} & \textbf{200} & -- & 127 & \textbf{192} & \textbf{192} & -- & \textbf{96} & 108 & 153 & --\\
+SAT & 8 & 46 & 115 & 300 & \textbf{195} & \textbf{200} & \textbf{200} & \textbf{200} & 184 & \textbf{192} & \textbf{192} & \textbf{192} & \textbf{96} & 118 & 169 & \textbf{192}\\
+SAT-inc & 8 & 53 & 121 & 322 & 192 & \textbf{200} & \textbf{200} & \textbf{200} & \textbf{186} & \textbf{192} & \textbf{192} & \textbf{192} & \textbf{96} & \textbf{129} & \textbf{182} & \textbf{192}\\
+K\`{u}zu (Cypher) & 0 & 0 & 0 & -- & 0 & 0 & 0 & -- & 0 & 1 & 21 & -- & 2 & 3 & 10 & --\\
+DuckDB (SQL) & 0 & 0 & 0 & -- & 0 & 2 & 2 & -- & 0 & 0 & 2 & -- & 11 & 13 & 22 & --\\
+\midrule
+Sun--Luo$^{\ast}$ & -- & -- & -- & -- & 200 & 200 & 200 & 200 & 192 & 192 & 192 & 192 & 187 & 189 & 189 & 191\\
+VBS unanswered & 162 & 109 & 63 & 12 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 80 & 58 & 10 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table*}

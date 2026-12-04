@@ -1,0 +1,78 @@
+% PVLDB Vol. 20 submission, Experiment, Analysis & Benchmark category.
+% Build: pdflatex IdCon_PVLDB (twice).  IdCon_PVLDB_extended.tex adds the extended appendix.
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\usepackage{amsmath,booktabs,graphicx,multirow}
+\usepackage{tikz}\usetikzlibrary{positioning}
+\usepackage{float}
+\setcounter{dbltopnumber}{3}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\dblfloatpagefraction}{0.8}
+\emergencystretch=2em
+\graphicspath{{../figures/}{figures/}}
+\makeatletter\def\input@path{{./}{../}}\makeatother
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/rain788/idcon-benchmark}
+
+\input{results_macros}
+\input{results_macros_pvldb}
+\input{results_macros_rev}
+\input{results_macros_re}
+\newcommand{\Sat}{\textsc{Satisfies}}
+\newcommand{\Vio}{\textsc{Violates}}
+\newcommand{\Unk}{\textsc{Unknown}}
+\newcommand{\Emp}{\textsc{Empty}}
+\newif\ifextended
+\ifdefined\IdConExtended\extendedtrue\fi
+\newcommand{\xtab}[1]{\ifextended Table~\ref{#1}\else the extended version\fi}% a table moved to the extended version
+\newcommand{\xref}[1]{\ifextended\ref{#1}\else E\fi}% tables of the extended version
+
+\begin{document}
+\title[IdCon: Identity-Consensus Diagnosis over Ambiguous Graph Embeddings]{IdCon: Identity-Consensus Diagnosis over Ambiguous Graph Embeddings [Experiment, Analysis \& Benchmark]}
+
+\author{Yulin Liu}
+\authornote{These authors contributed equally to this work.}
+\author{Zhiyu Liu}
+\authornotemark[1]
+\author{Ru Wang}
+\authornote{Corresponding author.}
+\email{ru.wang13@bit.edu.cn}
+\affiliation{%
+  \institution{School of Mechanical Engineering, Beijing Institute of Technology}
+  \city{Beijing}
+  \country{China}
+}
+
+\begin{abstract}
+\input{p_abstract}
+\end{abstract}
+
+\maketitle
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+\input{p_body}
+
+\begin{acks}
+\textbf{Generative AI disclosure.} An AI assistant (Claude, Anthropic) was used under the authors' direction to write and refactor experiment code (including the SAT baseline, the independent checker, the execution-path diagnostic and the analysis scripts), to run experiments, and to draft and revise text. The authors specified the study, reviewed all code, results and text, and take full responsibility for the content.
+\end{acks}
+
+\input{references}
+
+\appendix
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{A\arabic{table}}\def\theHtable{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}\def\theHfigure{A\arabic{figure}}
+\input{p_appendix}
+\ifextended
+\input{p_extended}
+\fi
+\clearpage
+\end{document}

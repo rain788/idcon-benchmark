@@ -1,0 +1,9 @@
+{
+ "amendment": "D4-A",
+ "written_utc": "2026-12-04T15:07:50Z",
+ "found": "after pass A: (1) every ASP-cautious run on IdCon-IFC ended with \"clingo child ended without an answer\": the D2 virtual environment that had clingo 5.8.3 no longer exists on the VM and the environment used for D4 (third_party/linux_env, same ortools, networkx and numpy versions as D2) lacked clingo; (2) DuckDB runs that spilled to disk failed with \"IO Error\" on temporary files, because its default temp directory was a .tmp folder in the synced working folder, where files cannot be deleted",
+ "change": "clingo 5.8.3 (with cffi 2.1.1, pycparser 3.11) installed into third_party/linux_env from wheels kept in third_party/wheels_linux; DuckDB temp_directory set to the VM-local /tmp/idcon_duckdb_tmp (src/duckdb_baseline.py)",
+ "records": "1012 ASP-cautious and 139 DuckDB pass-A records moved to results/pvldb/d4_void.A.jsonl (kept, not scored) and those runs repeated with the same design; pass-B pairs were fixed before this amendment and are unchanged",
+ "known": "results of pass A were known when this amendment was written",
+ "duckdb_baseline_sha256": "cab63eec8c212f33ab49dd5274b7e1a28514aa9fff916b279f811fb812baed12"
+}

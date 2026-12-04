@@ -1,0 +1,26 @@
+{
+ "models": {
+  "duplex": {
+   "entities": 116,
+   "edges": 243,
+   "spaces": 21,
+   "anchors": 16,
+   "door": 14,
+   "wall": 57,
+   "corridor": 4,
+   "stair": 1
+  },
+  "clinic": {
+   "entities": 1692,
+   "edges": 4355,
+   "spaces": 269,
+   "anchors": 241,
+   "door": 254,
+   "wall": 1111,
+   "corridor": 40,
+   "stair": 6
+  }
+ },
+ "tasks": 1012,
+ "source_commit": "31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08"
+}

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{Three rates on the IdCon identity space. Multiplicity: queries with more than one embedding up to query symmetry. Divergent: reference \Unk{}; forced: identities reach exactly $\{S,V\}$. First-match: LAD order, frozen 2\,s runs; unanswered runs count as not wrong.}
+\label{tab:firstmatch}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr}
+\toprule
+ & Hard & Hard-X & HPRD & HPRD-X & Cite\\
+\midrule
+Multiple emb., third-party & -- & -- & \hprdAutoOrbitMulti/\hprdCountFullQueries & \hprdxAutoOrbitMulti/\hprdxCountFullQueries & --\\
+Multiple emb., task space & -- & -- & \hprdSpaceOrbitMulti/\hprdCountFullQueries & \hprdxSpaceOrbitMulti/\hprdxCountFullQueries & --\\
+Assessed tasks & 504 & 68 & 200 & 192 & 192\\
+Divergent (\Unk{}) & 161 (31.9\%) & 30 (44.1\%) & 85 (42.5\%) & 80 (41.7\%) & 126 (65.6\%)\\
+\quad forced, $\{S,V\}$ & 101 (20.0\%) & 20 (29.4\%) & 85 (42.5\%) & 80 (41.7\%) & 126 (65.6\%)\\
+First-match wrong / runs & 315/1008 & 0/68 & 170/400 & 160/384 & 80/384\\
+\quad as \% of runs & 31.2\% & 0.0\% & 42.5\% & 41.7\% & 20.8\%\\
+First-match on \Unk{} (C/W/--) & 6/315/1 & 0/0/30 & 0/170/0 & 0/160/0 & 0/80/172\\
+\bottomrule
+\end{tabular*}
+\end{table}
