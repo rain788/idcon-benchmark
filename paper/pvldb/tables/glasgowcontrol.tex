@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Glasgow on HPRD, one worker. $M$ counts decoded maps and $D$ diagnoses. Last columns give medians in ms to a map on successes at $M$, then from map to verdict on successes at $D$. Agree and Conflict split $D$ by reference.}
+\label{tab:glasgowcontrol}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\bfseries\boldmath Setup & \bfseries\boldmath Mode & \bfseries\boldmath $M$ & \bfseries\boldmath $D$ & \bfseries\boldmath Agree & \bfseries\boldmath Conflict & \bfseries\boldmath Map & \bfseries\boldmath After\\
+\midrule
+Eager & Calls & 190 & 18 & 10 & 8 & 1163 & 995\\
+Eager & Stream & 194 & 184 & 103 & 81 & 1200 & 10\\
+\midrule[.25pt]
+Staged & Calls & 194 & 174 & 100 & 74 & 102 & 120\\
+Staged & Stream & 193 & 181 & 100 & 81 & 98 & 21\\
+\bottomrule
+\end{tabular*}
+\end{table}

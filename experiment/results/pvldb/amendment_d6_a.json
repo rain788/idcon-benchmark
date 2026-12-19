@@ -1,0 +1,62 @@
+{
+ "experiment": "D6",
+ "amendment": "D6-A",
+ "written": "2026-12-05, during phase A, before any D6 record was analysed for a paper claim",
+ "deviations": [
+  {
+   "what": "IdCon-HPRD-H dropped from phase A",
+   "why": "its task inputs are rebuilt from upstream on demand and were not present in the workstation copy; the design record had listed it as the test split of phase A",
+   "effect": "no D6 result on the public test split; earlier stage results on it are unchanged"
+  },
+  {
+   "what": "Neo4j store rebuilt before phase N",
+   "why": "the first neo4j-admin import failed (argument order: the database name was read as an input file), leaving an empty store; a smoke test (not a D6 record) returned EMPTY on a non-empty task",
+   "effect": "the store was rebuilt (576,221 nodes, 1,686,296 relationships, 91 host labels), start() now asserts a non-empty store and warms the page cache per label before any timed run"
+  },
+  {
+   "what": "IdCon-IFC-L references regenerated with complete = determined",
+   "why": "the first version marked a capped enumeration as incomplete even when Unknown was already established (one route_rated task)",
+   "effect": "that task is assessed; no other reference changed (inputs byte-identical)"
+  },
+  {
+   "what": "DuckPGQ",
+   "why": "the community extension installed on the workstation",
+   "effect": "duckdb_pgq is run as designed"
+  },
+  {
+   "what": "IDS statistics: buildingSMART repository counted from a clone made outside the workstation (commit 870f9c4)",
+   "why": "the clone on the workstation stalled behind the proxy",
+   "effect": "none on the counts; sources and hashes in d6_ids_*"
+  },
+  {
+   "what": "D6-B: orchestration order changed during phase A (N, B, R1, R2, DB1, DB4, PROFILE, then C)",
+   "why": "to finish every phase except the 60 s reruns as early as possible",
+   "effect": "none on the content of any phase"
+  },
+  {
+   "what": "D6-C: phase N restarted after 235 runs with four client workers of the one Neo4j server",
+   "why": "with one client the phase would have taken about three hours; four clients match the four workers under which Kùzu and DuckDB ran in phase A",
+   "effect": "runs of the first attempt are kept; a task repeated by the restart keeps its first record"
+  },
+  {
+   "what": "D6-D: Neo4j budget enforcement",
+   "why": "Neo4j does not check the transaction timeout in every operator; terminated queries kept running for 80-100 s",
+   "effect": "a query that outlives its budget is abandoned (no answer) and the server is killed and restarted before the next run's timer, as other engines' processes are killed at the budget; applied from the last N worker's remaining IdCon-Hard hosts on, and in phase B"
+  },
+  {
+   "what": "D6-E: memory exhaustion by the REF re-check",
+   "why": "the independent check wrote a 7.7 GB DRAT proof to /dev/shm (RAM) and exhausted memory and swap while phase B ran",
+   "effect": "REF stopped and its partial records voided (d6_void_ref/); the 777 phase-B records made under memory pressure voided (d6_void_B/) and phase B restarted; REF rerun with proofs on disk (IDCON_TMP), restricted to the eight tasks still open; the last IdCon-Hard runs of phase N (Neo4j, all unanswered) overlapped the pressure"
+  },
+  {
+   "what": "D6-F: phase B Neo4j ServiceUnavailable and DuckDB ifcl_clinic EMPTY anomaly",
+   "why": "(1) Neo4j was stopped/killed during D6-E and was offline when phase B restarted, causing all 144 phase-B Neo4j runs to fail with ServiceUnavailable; (2) on worker 2 in phase B, DuckDB runs 9..24 on ifcl_clinic anomalously returned EMPTY in 0.016-8.88 s while sharing /tmp/idcon_duckdb_tmp across workers (not reproducible in isolation, where they time out at 10-60 s)",
+   "effect": "affected records voided to d6_void_B_neo4j/ (144) and d6_void_B_duck/ (24); DuckDB temp_directory made per-PID; those 24 DuckDB runs and 144 Neo4j runs (single client worker) repeated cleanly in phase B; Neo4j PROFILE also given a budget watchdog"
+  },
+  {
+   "what": "D6-G: WSL2 I/O stall recovery and continuation",
+   "why": "WSL2 hit a virtual-disk I/O stall during R2 worker 3 and the REF rerun, stopping R2.w3 at 2,876 runs and leaving DB1, DB4, PROFILE, C, and two REF tasks pending; later during DB1, orphaned DuckDB temporary spill files expanded the C: ext4.vhdx to 181 GB and filled drive C: (Wsl/Service/CreateInstance/E_FAIL)",
+   "effect": "Ubuntu-22.04 relocated to D:\\wsl\\Ubuntu-22.04 (freeing C:); Server.close() cleans per-server DuckDB temp directories and IDCON_DUCKDB_TEMP is placed on D: (/mnt/d/idcon_duckdb_tmp); interrupted DB1 worker crash marks (w0/w2/w3) cleared while preserving completed DB1 runs; remaining phases (R2.w3, D6-F phase-B repair, DB1, DB4, PROFILE, C, and the two remaining REF tasks) run sequentially by run_d6d.sh"
+  }
+ ]
+}

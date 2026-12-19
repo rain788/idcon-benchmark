@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-07",
+  "applies_to": "db, before any new database measurements",
+  "reason": "Measure the within-engine effect of both rewrites on the entire IFC-L suite with equal resources. Keep the original seeded treatments and add their full and pruned baselines in the same randomized schedule.",
+  "protocol": "For each host, shuffle the tasks using the design seed. Shuffle the six methods within task using the seed and task id. One pass, one pinned worker, one thread and the original 1 GB per-engine setting. Preload each graph outside the timer for all forms. Each server gets a separate scratch directory. Keep all failures and all shutdowns. Report completion at observed deadlines and matched counts (gained and lost), with the anchor as the independent unit. Do not pool with the three-pass sample or the four-worker sweep.",
+  "scope": "Kuzu and DuckDB. The Neo4j observations retain their original sampling frames. No tuning on the new results."
+}

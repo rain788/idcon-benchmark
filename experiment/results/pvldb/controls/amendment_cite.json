@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-07",
+  "study": "Cite serial decision check, local addendum before measurement",
+  "reason": "Repeat the full decision-sensitive suite for the two adapters used in the endpoint example and the join-based comparator. Verify decoded mappings under a common boundary.",
+  "protocol": "Use the 192 frozen Cite tasks and archived adapters LAD, SAT-inc and Sun-Luo. One pinned worker, 2 s per task and method. Randomize tasks within host and method order within task using the control seed. Observe the positive response, availability of the first decoded and scored mapping and final diagnosis. Retain incomplete runs. Replay after predictions close. Report all tasks and pre-existing forced conflicts and unanimous cases separately. Use paired ancestor bootstrap for PAR-2. Do not pool with archived runs."
+}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{HPRD-H on one worker (\heldN{} tasks, \heldGroups{} patterns). $F,D$ as in Table~\ref{tab:endpoints}. Median first response, added time and PAR-2 at both endpoints in ms.}
+\label{tab:held}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\bfseries\boldmath Adapter & \bfseries\boldmath $F$ & \bfseries\boldmath $D$ & \bfseries\boldmath First & \bfseries\boldmath $\Delta$ & \bfseries\boldmath PAR-2 ($F/D$)\\
+\midrule
+Sun--Luo & 200 & 200 & 25.9 & 16.1 & 29/47\\
+SAT-inc & 200 & 200 & 231 & 13.6 & 247/262\\
+Glasgow-staged & 196 & 181 & 113 & 114 & 422/791\\
+Glasgow & 194 & 8 & 1286 & 938 & 1384/3915\\
+\bottomrule
+\end{tabular*}
+\end{table}

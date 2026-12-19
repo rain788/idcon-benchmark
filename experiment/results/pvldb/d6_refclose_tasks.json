@@ -1,0 +1,124 @@
+[
+{
+"task_id": "h_geometric_n2048_q48_induced_plain__background",
+"suite": "idcon_hard",
+"states": [
+"2"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_geometric_n2048_q48_induced_plain.json",
+"tables_file": "data/processed/idcon_hard/tables/h_geometric_n2048_q48_induced_plain__background.json"
+},
+{
+"task_id": "h_geometric_n2048_q48_induced_plain__perturbed",
+"suite": "idcon_hard",
+"states": [
+"0"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_geometric_n2048_q48_induced_plain__perturbed.json",
+"tables_file": "data/processed/idcon_hard/tables/h_geometric_n2048_q48_induced_plain__perturbed.json"
+},
+{
+"task_id": "h_geometric_n4096_q64_induced_plain__mixed",
+"suite": "idcon_hard",
+"states": [
+"2"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_geometric_n4096_q64_induced_plain.json",
+"tables_file": "data/processed/idcon_hard/tables/h_geometric_n4096_q64_induced_plain__mixed.json"
+},
+{
+"task_id": "h_geometric_n4096_q64_induced_plain__background",
+"suite": "idcon_hard",
+"states": [
+"2"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_geometric_n4096_q64_induced_plain.json",
+"tables_file": "data/processed/idcon_hard/tables/h_geometric_n4096_q64_induced_plain__background.json"
+},
+{
+"task_id": "h_geometric_n4096_q64_induced_plain__perturbed",
+"suite": "idcon_hard",
+"states": [
+"0"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_geometric_n4096_q64_induced_plain__perturbed.json",
+"tables_file": "data/processed/idcon_hard/tables/h_geometric_n4096_q64_induced_plain__perturbed.json"
+},
+{
+"task_id": "h_geometric_n8192_q96_induced_plain__background",
+"suite": "idcon_hard",
+"states": [
+"2"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_geometric_n8192_q96_induced_plain.json",
+"tables_file": "data/processed/idcon_hard/tables/h_geometric_n8192_q96_induced_plain__background.json"
+},
+{
+"task_id": "h_regular_n8192_q96_forest_plain__perturbed",
+"suite": "idcon_hard",
+"states": [
+"2"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_regular_n8192_q96_forest_plain__perturbed.json",
+"tables_file": "data/processed/idcon_hard/tables/h_regular_n8192_q96_forest_plain__perturbed.json"
+},
+{
+"task_id": "h_regular_n8192_q96_induced_plain__perturbed",
+"suite": "idcon_hard",
+"states": [
+"0"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hard/identities/h_regular_n8192_q96_induced_plain__perturbed.json",
+"tables_file": "data/processed/idcon_hard/tables/h_regular_n8192_q96_induced_plain__perturbed.json"
+},
+{
+"task_id": "hprdx_query_dense_32_178__spec_true",
+"suite": "idcon_hprd_x",
+"states": [
+"2"
+],
+"engines": [
+"lad"
+],
+"identity_file": "data/processed/idcon_hprd_x/identities/hprdx_query_dense_32_178.json",
+"tables_file": "data/processed/idcon_hprd_x/tables/hprdx_query_dense_32_178__spec_true.json"
+},
+{
+"task_id": "h_regular_n16384_q128_induced_constrained__perturbed",
+"suite": "idcon_hard_x",
+"states": [
+"0",
+"2"
+],
+"engines": [
+"lad",
+"lad"
+],
+"identity_file": "data/processed/idcon_hard_x/identities/h_regular_n16384_q128_induced_constrained__perturbed.json",
+"tables_file": "data/processed/idcon_hard_x/tables/h_regular_n16384_q128_induced_constrained__perturbed.json"
+}
+]

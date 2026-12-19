@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\caption{Database engines on the database task set (2\,s): correct runs, and how the others ended (T timeout, P planner failure, M memory, E I/O or parser error). Hard samples one task per ancestor. The 4t rows use a separate draw with \dbShared{} tasks in common.}
+\label{tab:db6}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr}
+\toprule
+\bfseries\boldmath Engine & \bfseries\boldmath Hard (72) & \bfseries\boldmath HPRD & \bfseries\boldmath HPRD-X & \bfseries\boldmath Cite & \bfseries\boldmath IFC-L\\
+\midrule
+K\`{u}zu & 0 (T21/P51) & 0 (T196/P4) & 20 (T66/P84/M22) & 9 (T132/P30/M21) & 279 (T69)\\
+K\`{u}zu pruned & 0 (T13/P59) & 0 (T196/P4) & 21 (T53/P94/M24) & 11 (T128/P31/M22) & 190 (T40/M118)\\
+K\`{u}zu seeded & 4 (T67/M1) & 2 (T111/M87) & 2 (T120/M70) & 23 (T166/M3) & 348\\
+K\`{u}zu 4t/8GB & 0 (T5/P67) & 0 (T196/P4) & 21 (T85/P86) & 9 (T153/P30) & 285 (T63)\\
+K\`{u}zu 4t/8GB pruned & 0 (T8/P64) & 0 (T196/P4) & 22 (T76/P94) & 10 (T150/P32) & 190 (T158)\\
+DuckDB & 0 (T72) & 2 (T181/E17) & 1 (T166/E25) & 21 (T152/E19) & 240 (T108)\\
+DuckDB pruned & 0 (T72) & 2 (T198) & 6 (T186) & 19 (T173) & 285 (T63)\\
+DuckPGQ & 0 (T72) & 0 (T200) & 1 (T191) & 14 (T178) & 220 (T128)\\
+DuckDB 4t/8GB & 0 (T72) & 2 (T198) & 4 (T188) & 23 (T169) & 240 (T108)\\
+DuckDB 4t/8GB pruned & 0 (T72) & 2 (T198) & 7 (T185) & 21 (T171) & 285 (T63)\\
+Neo4j & 0 (T72) & 0 (T200) & 40 (T152) & 41 (T151) & 300 (T48)\\
+Neo4j pruned & 0 (T72) & 0 (T200) & 45 (T147) & 38 (T154) & 331 (T17)\\
+\bottomrule
+\end{tabular*}
+\end{table*}

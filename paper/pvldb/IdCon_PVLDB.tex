@@ -8,7 +8,6 @@
 %%% VLDB block end %%%
 
 \usepackage{amsmath,booktabs,graphicx,multirow}
-\usepackage{tikz}\usetikzlibrary{positioning}
 \usepackage{float}
 \setcounter{dbltopnumber}{3}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\dblfloatpagefraction}{0.8}
 \emergencystretch=2em
@@ -18,10 +17,14 @@
 \renewcommand\vldbpages{XXX-XXX}
 \renewcommand\vldbavailabilityurl{https://github.com/rain788/idcon-benchmark}
 
-\input{results_macros}
+\input{results_macros_data}
+\input{results_macros_r2}
 \input{results_macros_pvldb}
 \input{results_macros_rev}
 \input{results_macros_re}
+\input{results_macros_r3}
+\input{results_macros_paired}
+\input{results_macros_controls}
 \newcommand{\Sat}{\textsc{Satisfies}}
 \newcommand{\Vio}{\textsc{Violates}}
 \newcommand{\Unk}{\textsc{Unknown}}
@@ -32,7 +35,7 @@
 \newcommand{\xref}[1]{\ifextended\ref{#1}\else E\fi}% tables of the extended version
 
 \begin{document}
-\title[IdCon: Identity-Consensus Diagnosis over Ambiguous Graph Embeddings]{IdCon: Identity-Consensus Diagnosis over Ambiguous Graph Embeddings [Experiment, Analysis \& Benchmark]}
+\title[IdCon: Identity-Consensus Diagnosis over Ambiguous Pattern Matches]{IdCon: Identity-Consensus Diagnosis over Ambiguous Pattern Matches [Experiment, Analysis \& Benchmark]}
 
 \author{Yulin Liu}
 \authornote{These authors contributed equally to this work.}
@@ -61,7 +64,7 @@
 \input{p_body}
 
 \begin{acks}
-\textbf{Generative AI disclosure.} An AI assistant (Claude, Anthropic) was used under the authors' direction to write and refactor experiment code (including the SAT baseline, the independent checker, the execution-path diagnostic and the analysis scripts), to run experiments, and to draft and revise text. The authors specified the study, reviewed all code, results and text, and take full responsibility for the content.
+\textbf{Generative AI disclosure.} AI assistants (Claude, Anthropic, and ChatGPT, OpenAI) were used under the authors' direction to write and refactor experiment code (including the SAT baseline, the independent checker, the execution-path diagnostic and the analysis scripts), to run experiments, to prepare Figure~\ref{fig:task}, and to draft and revise text. The authors specified the study, reviewed all code, results and text, and take full responsibility for the content.
 \end{acks}
 
 \input{references}

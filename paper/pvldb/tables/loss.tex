@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{GlobalId-first selection on the same \lossN{} Clinic rooms. Mean distinct targets, rooms with multiple targets, rooms reaching both $S$ and $V$ (percent), any $U$, and a certain verdict. Conflict and $U$ can overlap.}
+\label{tab:loss}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\bfseries\boldmath Retained information & \bfseries\boldmath Mean & \bfseries\boldmath $>1$ & \bfseries\boldmath Conflict (\%) & \bfseries\boldmath $U$ & \bfseries\boldmath Certain\\
+\midrule
+Both IDs & 1.00 & 0 & 0 (0.0) & 0 & 236\\
+Door ID & 1.02 & 5 & 0 (0.0) & 0 & 236\\
+Path alone & 1.97 & 70 & 20 (8.5) & 0 & 216\\
+Drop last edge & 268.00 & 236 & 235 (99.6) & 0 & 1\\
+Path, mask zone & 1.97 & 70 & 12 (5.1) & 236 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}

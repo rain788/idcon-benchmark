@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{All \rlTasks{} IFC-L tasks, one worker. Mean ms to response ($F$), decoded and scored map ($M$) and diagnosis ($D$), then $D$ by rule. Last column gives mean $D-M$ on \widthUnanimous{} unanimous-$S$ width checks. OR and role use the same guarded CNF.}
+\label{tab:routecontrol}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\bfseries\boldmath Configuration & \bfseries\boldmath $F$ & \bfseries\boldmath $M$ & \bfseries\boldmath $D$ & \bfseries\boldmath Width & \bfseries\boldmath Rated & \bfseries\boldmath $D{-}M$\\
+\midrule
+LAD call & 22.9 & 23.1 & 59.1 & 91.9 & 26.3 & 72.32\\
+SAT call & 29.5 & 30.3 & 31.9 & 21.5 & 42.3 & 3.13\\
+\midrule[.25pt]
+LAD host & 6.3 & 6.3 & 8.6 & 8.1 & 9.1 & 4.51\\
+SAT host, OR & 31.7 & 32.2 & 33.8 & 21.3 & 46.3 & 1.54\\
+SAT host, role & 32.2 & 32.7 & 34.4 & 21.9 & 46.8 & 1.62\\
+\midrule[.25pt]
+SAT fresh, OR & 29.8 & 30.6 & 32.3 & 21.3 & 43.3 & 3.14\\
+SAT fresh, role & 29.5 & 30.3 & 37.3 & 32.4 & 42.3 & 13.89\\
+\bottomrule
+\end{tabular*}
+\end{table}

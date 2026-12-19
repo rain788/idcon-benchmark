@@ -1,0 +1,34 @@
+{
+ "models": {
+  "duplex": {
+   "entities": 124,
+   "edges": 259,
+   "openings": 8,
+   "rooms": 12,
+   "anchors": 2,
+   "unreachable": 10,
+   "distance": {
+    "2": 2
+   }
+  },
+  "clinic": {
+   "entities": 1732,
+   "edges": 4435,
+   "openings": 40,
+   "rooms": 196,
+   "anchors": 172,
+   "unreachable": 24,
+   "distance": {
+    "1": 1,
+    "2": 13,
+    "3": 50,
+    "4": 45,
+    "5": 23,
+    "6": 35,
+    "7": 5
+   }
+  }
+ },
+ "tasks": 348,
+ "source_commit": "31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08"
+}

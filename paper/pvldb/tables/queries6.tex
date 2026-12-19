@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{Engine calls per 2\,s run on the workstation: mean / maximum / runs with more than two calls.}
+\label{tab:queries}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr}
+\toprule
+\bfseries\boldmath Method & \bfseries\boldmath Hard & \bfseries\boldmath HPRD & \bfseries\boldmath HPRD-X & \bfseries\boldmath Cite & \bfseries\boldmath IFC-L\\
+\midrule
+LAD & 2.64 / 9 / 130 & 2.08 / 4 / 10 & 2.09 / 5 / 12 & 2.11 / 5 / 15 & 3.07 / 8 / 172\\
+Glasgow & 2.18 / 9 / 88 & 1.96 / 2 / 0 & 1.62 / 2 / 0 & 1.50 / 4 / 6 & 3.08 / 8 / 173\\
+Glasgow-staged & 2.44 / 9 / 112 & 2.03 / 4 / 7 & 1.93 / 4 / 5 & 1.69 / 5 / 8 & 3.07 / 8 / 172\\
+CP-SAT & 1.34 / 2 / 0 & 1.97 / 2 / 0 & 2.00 / 2 / 0 & 1.40 / 2 / 0 & 1.52 / 2 / 0\\
+Trad-CP & 1.34 / 2 / 0 & 2.00 / 2 / 0 & 2.00 / 2 / 0 & 1.51 / 2 / 0 & 1.52 / 2 / 0\\
+SAT & 0.76 / 2 / 0 & 2.00 / 2 / 0 & 2.00 / 2 / 0 & 1.92 / 2 / 0 & 1.52 / 2 / 0\\
+SAT-inc & 0.86 / 2 / 0 & 2.00 / 2 / 0 & 2.00 / 2 / 0 & 1.94 / 2 / 0 & 1.52 / 2 / 0\\
+Sun--Luo & 0.90 / 9 / 34 & 2.10 / 4 / 13 & 2.10 / 5 / 12 & 2.13 / 5 / 16 & 3.11 / 8 / 176\\
+K\`{u}zu & 1.00 / 1 / 0 & 1.00 / 1 / 0 & 1.11 / 2 / 0 & 1.07 / 2 / 0 & 1.52 / 2 / 0\\
+DuckDB & 1.00 / 1 / 0 & 1.01 / 2 / 0 & 1.03 / 2 / 0 & 1.11 / 2 / 0 & 1.51 / 2 / 0\\
+Neo4j & 1.00 / 1 / 0 & 1.02 / 2 / 0 & 1.26 / 2 / 0 & 1.31 / 2 / 0 & 1.50 / 2 / 0\\
+\bottomrule
+\end{tabular*}
+\end{table}

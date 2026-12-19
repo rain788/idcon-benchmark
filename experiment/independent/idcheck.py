@@ -34,7 +34,7 @@ from cnf_encoding import (S, U, V, Space, load_task, exact_state_cnf, decode,
 ROOT = HERE.parent
 CADICAL = Path(os.environ.get('IDCON_CADICAL', ROOT / 'third_party/build/cadical'))
 DRAT_TRIM = Path(os.environ.get('IDCON_DRAT_TRIM', ROOT / 'third_party/build/drat-trim'))
-TMP = '/dev/shm' if os.path.isdir('/dev/shm') else None
+TMP = os.environ.get('IDCON_TMP') or ('/dev/shm' if os.path.isdir('/dev/shm') else None)   # D6: IDCON_TMP puts long proofs on disk
 
 
 def _cadical(cnf, solve_s, check_s, proof_wanted):

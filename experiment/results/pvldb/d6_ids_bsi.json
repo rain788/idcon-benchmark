@@ -1,0 +1,34 @@
+{
+ "Examples": {
+  "files": 12,
+  "specifications": 38,
+  "roles": {
+   "1": 32,
+   "2": 6
+  },
+  "facets": {
+   "entity": 39,
+   "classification": 5,
+   "attribute": 34,
+   "property": 130,
+   "material": 6,
+   "partOf": 6
+  }
+ },
+ "TestCases": {
+  "files": 334,
+  "specifications": 334,
+  "roles": {
+   "1": 300,
+   "2": 34
+  },
+  "facets": {
+   "entity": 363,
+   "attribute": 96,
+   "classification": 27,
+   "material": 29,
+   "partOf": 34,
+   "property": 118
+  }
+ }
+}

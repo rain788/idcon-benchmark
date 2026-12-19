@@ -784,7 +784,7 @@ def hom_table(paper, hm):
     for lab, key in rows:
         T.append(lab + ' & ' + ' & '.join(str(hm.get(s, {}).get(key, 0)) for s, _ in sus) + r'\\')
     T += [r'\bottomrule', e, r'\end{table}']
-    (paper / 'tables/hom.tex').write_text('\n'.join(T) + '\n')
+    pr.write_table(paper / 'tables/hom.tex', T)
 
 
 def fullwidth(paper):

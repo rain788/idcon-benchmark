@@ -1,0 +1,17 @@
+{
+ "vienna": {
+  "files": 13,
+  "specifications": 85,
+  "roles": {
+   "1": 47,
+   "2": 21,
+   "3": 6,
+   "4": 11
+  },
+  "facets": {
+   "entity": 84,
+   "partOf": 66,
+   "property": 87
+  }
+ }
+}

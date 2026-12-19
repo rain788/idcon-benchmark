@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="240pt" height="93pt" viewBox="0 0 240 93" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>IdCon benchmark</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 93 
+L 240 93 
+L 240 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 77 30.6 
+L 231.192771 30.6 
+L 231.192771 17.4 
+L 77 17.4 
+z
+" clip-path="url(#p58c4798335)" style="fill: #1865a5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 231.192771 30.6 
+L 239 30.6 
+L 239 17.4 
+L 231.192771 17.4 
+z
+" clip-path="url(#p58c4798335)" style="fill: #f5b469; stroke: #b55413; stroke-width: 0.45; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 77 48.6 
+L 216.655172 48.6 
+L 216.655172 35.4 
+L 77 35.4 
+z
+" clip-path="url(#p58c4798335)" style="fill: #1865a5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 216.655172 48.6 
+L 239 48.6 
+L 239 35.4 
+L 216.655172 35.4 
+z
+" clip-path="url(#p58c4798335)" style="fill: url(#hcaa61888d9); stroke: #826aa5; stroke-width: 0.45; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 77 66.6 
+L 239 66.6 
+L 239 53.4 
+L 77 53.4 
+z
+" clip-path="url(#p58c4798335)" style="fill: url(#hcaa61888d9); stroke: #826aa5; stroke-width: 0.45; stroke-linejoin: miter"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 0.5 13 
+L 239.5 13 
+" clip-path="url(#p58c4798335)" style="fill: none; stroke: #18232d; stroke-width: 0.55"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #18232d" x="1" y="8.07375" transform="rotate(-0 1 8.07375)">Masked</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="57" y="8.07375" transform="rotate(-0 57 8.07375)">Rooms</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="158" y="8.07" transform="rotate(-0 158 8.07)">After restoring the zone</text>
+   </g>
+   <g id="text_4">
+    <!-- $\{U\}$ -->
+    <g style="fill: #18232d" transform="translate(1 26.300789)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">{</tspan>
+      <tspan x="10.66774" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">}</tspan>
+      <tspan x="4.259995" y="-0.875" style="font-style: italic; font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">U</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="57" y="26.14568" transform="rotate(-0 57 26.14568)">166</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="154.096386" y="26.047828" transform="rotate(-0 154.096386 26.047828)">158</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="235.096386" y="26.047828" transform="rotate(-0 235.096386 26.047828)">8</text>
+   </g>
+   <g id="text_8">
+    <!-- $\{S,U\}$ -->
+    <g style="fill: #18232d" transform="translate(1 44.300789)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">{</tspan>
+      <tspan x="8.697495" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">,</tspan>
+      <tspan x="18.605539" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">}</tspan>
+      <tspan x="4.259995" y="-0.875" style="font-style: italic; font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">S</tspan>
+      <tspan x="12.197794" y="-0.875" style="font-style: italic; font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">U</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="57" y="44.14568" transform="rotate(-0 57 44.14568)">58</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="146.827586" y="44.047828" transform="rotate(-0 146.827586 44.047828)">50</text>
+   </g>
+   <g id="text_11">
+    <g id="patch_7">
+     <path d="M 225.157016 46.080844 
+L 230.498157 46.080844 
+L 230.498157 37.919156 
+L 225.157016 37.919156 
+z
+" style="fill: #d5cbe7"/>
+    </g>
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="227.827586" y="44.047828" transform="rotate(-0 227.827586 44.047828)">8</text>
+   </g>
+   <g id="text_12">
+    <!-- $\{S,U,V\}$ -->
+    <g style="fill: #18232d" transform="translate(1 62.300789)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">{</tspan>
+      <tspan x="8.697495" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">,</tspan>
+      <tspan x="18.605539" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">,</tspan>
+      <tspan x="27.528461" y="-0.875" style="font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">}</tspan>
+      <tspan x="4.259995" y="-0.875" style="font-style: italic; font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">S</tspan>
+      <tspan x="12.197794" y="-0.875" style="font-style: italic; font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">U</tspan>
+      <tspan x="22.105838" y="-0.875" style="font-style: italic; font-size: 8.9px; font-family: 'STIXGeneral'; fill: #18232d">V</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="57" y="62.14568" transform="rotate(-0 57 62.14568)">12</text>
+   </g>
+   <g id="text_14">
+    <g id="patch_8">
+     <path d="M 153.132859 64.080844 
+L 162.867141 64.080844 
+L 162.867141 55.919156 
+L 153.132859 55.919156 
+z
+" style="fill: #d5cbe7"/>
+    </g>
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="158" y="62.047828" transform="rotate(-0 158 62.047828)">12</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.1px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #18232d" x="77" y="75.035461" transform="rotate(-0 77 75.035461)">0%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.1px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18232d" x="158" y="75.035461" transform="rotate(-0 158 75.035461)">50%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.1px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #18232d" x="239" y="75.035461" transform="rotate(-0 239 75.035461)">100%</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_9">
+    <path d="M 32.52 89.04 
+L 44.92 89.04 
+L 44.92 83.44 
+L 32.52 83.44 
+z
+" style="fill: #1865a5"/>
+   </g>
+   <g id="text_18">
+    <!-- Only $S$ -->
+    <g style="fill: #18232d" transform="translate(48.52 89.04)">
+     <text>
+      <tspan x="0" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">O</tspan>
+      <tspan x="6.222656" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">n</tspan>
+      <tspan x="10.671875" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">l</tspan>
+      <tspan x="12.449219" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">y</tspan>
+      <tspan x="16.449219" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d"> </tspan>
+      <tspan x="18.671875" y="-0.171875" style="font-style: italic; font-size: 8px; font-family: 'STIXGeneral'; fill: #18232d">S</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 88.84 89.04 
+L 101.24 89.04 
+L 101.24 83.44 
+L 88.84 83.44 
+z
+" style="fill: #f5b469; stroke: #b55413; stroke-width: 0.45; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_19">
+    <!-- Only $V$ -->
+    <g style="fill: #18232d" transform="translate(104.84 89.04)">
+     <text>
+      <tspan x="0" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">O</tspan>
+      <tspan x="6.222656" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">n</tspan>
+      <tspan x="10.671875" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">l</tspan>
+      <tspan x="12.449219" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">y</tspan>
+      <tspan x="16.449219" y="-0.171875" style="font-size: 8px; font-family: 'Arial'; fill: #18232d"> </tspan>
+      <tspan x="18.671875" y="-0.171875" style="font-style: italic; font-size: 8px; font-family: 'STIXGeneral'; fill: #18232d">V</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 146.04 89.04 
+L 158.44 89.04 
+L 158.44 83.44 
+L 146.04 83.44 
+z
+" style="fill: url(#hcaa61888d9); stroke: #826aa5; stroke-width: 0.45; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_20">
+    <!-- Both $S$ and $V$ -->
+    <g style="fill: #18232d" transform="translate(162.04 89.04)">
+     <text>
+      <tspan x="0" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">B</tspan>
+      <tspan x="5.335938" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">o</tspan>
+      <tspan x="9.785156" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">t</tspan>
+      <tspan x="12.007812" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">h</tspan>
+      <tspan x="16.457031" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d"> </tspan>
+      <tspan x="22.679672" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d"> </tspan>
+      <tspan x="24.902328" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">a</tspan>
+      <tspan x="29.351547" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">n</tspan>
+      <tspan x="33.800766" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d">d</tspan>
+      <tspan x="38.249985" y="-0.265625" style="font-size: 8px; font-family: 'Arial'; fill: #18232d"> </tspan>
+      <tspan x="18.679688" y="-0.265625" style="font-style: italic; font-size: 8px; font-family: 'STIXGeneral'; fill: #18232d">S</tspan>
+      <tspan x="40.472641" y="-0.265625" style="font-style: italic; font-size: 8px; font-family: 'STIXGeneral'; fill: #18232d">V</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p58c4798335">
+   <rect x="0" y="0" width="240" height="93"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hcaa61888d9" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#d5cbe7"/>
+   <path d="M -36 36 
+L 36 -36 
+M -33 39 
+L 39 -33 
+M -30 42 
+L 42 -30 
+M -27 45 
+L 45 -27 
+M -24 48 
+L 48 -24 
+M -21 51 
+L 51 -21 
+M -18 54 
+L 54 -18 
+M -15 57 
+L 57 -15 
+M -12 60 
+L 60 -12 
+M -9 63 
+L 63 -9 
+M -6 66 
+L 66 -6 
+M -3 69 
+L 69 -3 
+M 0 72 
+L 72 0 
+M 3 75 
+L 75 3 
+M 6 78 
+L 78 6 
+M 9 81 
+L 81 9 
+M 12 84 
+L 84 12 
+M 15 87 
+L 87 15 
+M 18 90 
+L 90 18 
+M 21 93 
+L 93 21 
+M 24 96 
+L 96 24 
+M 27 99 
+L 99 27 
+M 30 102 
+L 102 30 
+M 33 105 
+L 105 33 
+M 36 108 
+L 108 36 
+" style="fill: #826aa5; stroke: #826aa5; stroke-width: 0.45; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>

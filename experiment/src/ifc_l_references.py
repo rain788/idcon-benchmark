@@ -4,7 +4,8 @@
 
 Every admissible identity is listed by the plain backtracking enumerator of ifc_references.py
 (no benchmark adapter, no solver); every state that occurs is recorded with one witness and
-the identities are counted.  The independent CNF check re-derives every task separately.
+the identities are counted.  A task whose enumeration reaches the cap is complete only if
+the states already seen determine its label (U seen, or S and V seen).  The independent CNF check re-derives every task separately.
 """
 import json, sys, time
 from pathlib import Path
@@ -46,7 +47,7 @@ def reference(rec):
     determined = (not capped) or label == 'UNKNOWN'
     st = {str(s): (dict(status='SAT', engine='enumeration', witness=witness[s]) if s in states
                    else dict(status='UNSAT' if not capped else 'OPEN', engine='enumeration')) for s in (0, 1, 2)}
-    return dict(task_id=rec['task_id'], label=label if determined else None, complete=not capped,
+    return dict(task_id=rec['task_id'], label=label if determined else None, complete=determined,
                 capped=capped, states=st, identities=n, forced=states == {0, 2})
 
 

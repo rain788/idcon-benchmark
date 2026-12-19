@@ -1,0 +1,45 @@
+2026-12-05T07:37:25Z neo4j store build
+2026-12-05T07:37:29Z phase A start workers 4
+2026-12-05T09:43:06Z amendment D6-B: orchestrator replaced by run_d6b.sh during phase A (order N, B, R1, R2, DB1, DB4, PROFILE, C)
+2026-12-05T09:58:03Z phase A end
+2026-12-05T09:58:03Z neo4j start
+2026-12-05T09:58:13Z phase N start workers 1
+2026-12-05T09:58:48Z REF start
+2026-12-05T10:12:22Z amendment D6-C: phase N restarted with four client workers
+2026-12-05T10:12:22Z phase N start workers 4
+2026-12-05T11:30:54Z amendment D6-D: Neo4j watchdog terminates a transaction that outlives its budget (server timeout not enforced in every operator); N worker 1 restarted
+2026-12-05T11:33:12Z amendment D6-D (cont.): a Neo4j query that outlives its budget is abandoned and the server is killed and restarted before the next run's timer (as other engines' processes are killed at the budget)
+2026-12-05T11:44:15Z phase N end
+pairs B 4212
+2026-12-05T11:44:16Z phase B start workers 4
+2026-12-05T12:27:37Z amendment D6-E: the REF re-check wrote a 7.7 GB DRAT proof to /dev/shm (RAM), exhausting memory and swap during phase B; REF stopped, its partial records voided (d6_void_ref/), the 777 phase-B records made under memory pressure voided (d6_void_B/) and phase B restarted; REF reruns after every timed phase with its files on disk
+2026-12-05T12:28:31Z REF start (rerun)
+2026-12-05T12:29:15Z REF start (rerun)
+2026-12-05T14:35:26Z phase B worker 3 resumed (its restart loop had ended after six driver kills)
+2026-12-05T15:03:42Z phase B end
+2026-12-05T15:03:44Z neo4j stop
+2026-12-05T15:03:44Z phase R1 start workers 4
+2026-12-05T15:55:49Z phase R1 end
+2026-12-05T15:55:49Z phase R2 start workers 4
+2026-12-06T15:24:59Z R2 w3 resume
+2026-12-06T15:28:06Z phase R2 end
+2026-12-06T15:28:06Z fix_b start
+2026-12-06T16:01:27Z fix_b end
+2026-12-06T16:01:27Z phase DB1 start workers 4
+2026-12-06T16:27:10Z phase DB1 start workers 4
+2026-12-06T16:50:11Z phase DB1 start workers 4
+2026-12-06T17:04:58Z phase DB1 start workers 4
+2026-12-06T18:02:50Z phase DB1 end
+2026-12-06T18:02:50Z phase DB4 start workers 1
+2026-12-06T19:40:55Z phase DB4 end
+2026-12-06T19:40:55Z profile start
+2026-12-06T20:38:15Z profile start
+2026-12-06T20:43:53Z profile end
+pairs C 1107
+2026-12-06T20:43:53Z phase C start workers 4
+2026-12-07T00:00:20Z phase C end
+2026-12-07T00:00:20Z REF remaining start
+2026-12-07T01:07:48Z REF remaining end
+2026-12-07T01:07:48Z run_d6d finished
+2026-12-07T02:19:48Z neo4j profile rerun start
+2026-12-07T02:25:06Z neo4j profile rerun end

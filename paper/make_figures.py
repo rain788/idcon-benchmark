@@ -1,12 +1,26 @@
-"""Rebuild Figures 2 and 3 of the IdCon paper  from the scored records.
+"""Rebuild the IdCon figures from scored records.
 
-Usage (repository root):  python paper/make_figures.py
-Writes paper/figures/fig2_results.pdf and paper/figures/fig3_strata.pdf.
+Current manuscript: python paper/make_figures.py --pvldb [--hd]
+Legacy figures: python paper/make_figures.py
 """
 import collections
 import statistics
 import sys
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EXP = HERE.parent / 'experiment'
+if not EXP.is_dir():
+    EXP = HERE.parent / '实验'
+sys.path.insert(0, str(EXP / 'src'))
+
+if __name__ == '__main__' and '--pvldb' in sys.argv:
+    import pvldb_figures
+
+    pvldb_figures.controls(HERE / 'pvldb')
+    if '--hd' in sys.argv:
+        pvldb_figures.export_artwork(HERE / 'pvldb', HERE.parent / '阅读与分享' / '高清图片')
+    sys.exit(0)
 
 import matplotlib
 matplotlib.use('Agg')
@@ -16,8 +30,6 @@ import matplotlib.ticker as mt
 import numpy as np
 from matplotlib.colors import LogNorm
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'experiment' / 'src'))
 import score_idcon as sc  # noqa: E402
 import analysis_tables as at  # noqa: E402
 

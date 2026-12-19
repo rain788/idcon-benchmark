@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{One worker, three passes. Done gives the range per pass. Median task times (ms) use per-task medians on common completions (\matchedProtein/\sampleProtein{} HPRD, \matchedRoute/\sampleRoute{} IFC-L). Init includes LAD filtering or Sun--Luo filtering and indexing. Total includes adapter time.}
+\label{tab:residentpaired}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+\bfseries\boldmath Suite & \bfseries\boldmath Adapter & \bfseries\boldmath Done & \bfseries\boldmath Total & \bfseries\boldmath Load & \bfseries\boldmath Init & \bfseries\boldmath Search\\
+\midrule
+HPRD & LAD call & 24 & 606 & 177.46 & 225.63 & 0.02\\
+ & LAD resident & 24 & 254 & 1.21 & 231.37 & 0.02\\
+ & Sun--Luo call & 24 & 41.2 & 6.26 & 2.46 & 0.02\\
+ & Sun--Luo resident & 24 & 3.0 & 0.00 & 2.02 & 0.02\\
+\midrule[.25pt]
+IFC-L & LAD call & 38 & 45.5 & 7.35 & 3.18 & 0.01\\
+ & LAD resident & 38 & 8.2 & 0.28 & 2.90 & 0.01\\
+ & Sun--Luo call & 38 & 9.6 & 1.19 & 0.47 & 0.01\\
+ & Sun--Luo resident & 38 & 0.8 & 0.00 & 0.36 & 0.01\\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -15,7 +15,11 @@ frozen stage-1 and stage-2 records and design records pin these files by SHA-256
 | `sat_baseline.py` | SAT baseline (stage 3), built on `../independent/cnf_encoding.py` |
 | `coordination_confirmation_data.py` | `legal()`: the witness replay checker used by the reference builder and scoring (re-exported by `witness_check.py`); `state_query()`: CP-SAT exact-state queries |
 | `final_confirmation_evidence.py` | `predicate_range()`: states excluded by the observation tables |
-| `score_idcon.py`, `analysis_tables.py`, `r2_analyses.py`, `r2_tables.py`, `revision_analyses.py` | scoring and every table, macro and analysis of the paper |
+| `score_idcon.py`, `analysis_tables.py`, `r2_analyses.py`, `r2_tables.py`, `revision_analyses.py` | shared scoring and earlier stage analyses |
+| `external_ifc.py`, `external_ifc_l.py` | building model importers for IFC and IFC-L |
+| `pvldb_analyses.py`, `pvldb_revision.py`, `pvldb_reanalysis.py` | PVLDB analysis entry point and diagnostics |
+| `pvldb_r3.py`, `pvldb_paired.py`, `pvldb_controls.py` | workstation sweep, paired panels, single-worker controls and supporting tables |
+| `pvldb_figures.py` | statistical artwork, invoked by `python paper/make_figures.py --pvldb` from the repository root |
 | `revision_*.py`, `r2_*.py` | registration, orchestration, reruns, counts of stages 2 (`revision_*`) and 3 (`r2_*`) |
 | `diagnostic_engine.py`, `complex_core.py`, `inference.py`, `final_confirmation_study.py`, `submission_data.py` | legacy prototypes; `submission_data.graph` and `bfs_nodes` generate IdCon hosts and patterns |
 

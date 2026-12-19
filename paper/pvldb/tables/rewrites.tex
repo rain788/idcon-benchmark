@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{One worker, \panelN{} IFC-L tasks on \panelRooms{} Clinic anchors. Each pass gives first responses / diagnoses in 2\,s. The last column gives the range of diagnosis PAR-2 (ms).}
+\label{tab:rewrites}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\bfseries\boldmath Engine & \bfseries\boldmath Form & \bfseries\boldmath Pass 1 & \bfseries\boldmath Pass 2 & \bfseries\boldmath Pass 3 & \bfseries\boldmath PAR-2\\
+\midrule
+K\`{u}zu & Full & 29/28 & 29/27 & 29/29 & 1375--1498\\
+ & Pruned & 23/23 & 23/23 & 23/23 & 1784--1791\\
+ & Seeded & 38/38 & 38/38 & 38/38 & 27--29\\
+\midrule[.25pt]
+DuckDB & Full & 26/26 & 26/26 & 26/26 & 1282--1285\\
+ & Pruned & 29/29 & 29/29 & 29/29 & 979--982\\
+ & Seeded & 38/38 & 38/38 & 38/38 & 18--19\\
+\midrule[.25pt]
+Neo4j & Full & 29/27 & 29/29 & 29/29 & 954--1370\\
+ & Pruned & 26/24 & 32/32 & 32/32 & 638--1720\\
+ & Seeded & 31/29 & 32/32 & 32/32 & 638--1158\\
+\bottomrule
+\end{tabular*}
+\end{table}

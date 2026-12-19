@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Unanimous $S$ on IFC-L width checks. Calls per task after the first match (LAD / SAT) and median added time $\Delta$ in ms by distance $h$. LAD time includes load and initialization (Prep) and time outside native counters (Other), summarized by separate medians.}
+\label{tab:branches}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\bfseries\boldmath $h$ & \bfseries\boldmath Tasks & \bfseries\boldmath Calls & \bfseries\boldmath $\Delta_{\mathrm{LAD}}$ & \bfseries\boldmath $\Delta_{\mathrm{SAT}}$ & \bfseries\boldmath Prep & \bfseries\boldmath Other\\
+\midrule
+1 & 1 & 1/1 & 15.8 & 1.7 & 4.1 & 11.6\\
+2 & 14 & 2/1 & 29.7 & 2.2 & 7.3 & 22.6\\
+3 & 50 & 3/1 & 49.1 & 3.0 & 12.6 & 35.4\\
+4 & 45 & 4/1 & 66.9 & 4.0 & 16.4 & 49.2\\
+5 & 23 & 5/1 & 96.0 & 4.9 & 20.9 & 75.9\\
+6 & 35 & 6/1 & 116 & 6.1 & 25.2 & 90.8\\
+7 & 5 & 7/1 & 156 & 8.0 & 32.9 & 124\\
+\bottomrule
+\end{tabular*}
+\end{table}

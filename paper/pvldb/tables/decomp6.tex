@@ -1,0 +1,36 @@
+\begin{table}[t]
+\caption{Where the time of a correct 2\,s run goes (medians, ms): end-to-end time, engine calls, wall time of the engine processes, and the time the engine reports for its own preprocessing (load, filtering) and search. Adapter: end-to-end minus process time.}
+\label{tab:decomp}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr}
+\toprule
+\bfseries\boldmath Suite & \bfseries\boldmath Method & \bfseries\boldmath Total & \bfseries\boldmath Calls & \bfseries\boldmath Adapter & \bfseries\boldmath Process & \bfseries\boldmath Prep. & \bfseries\boldmath Search\\
+\midrule
+HPRD & LAD & 671 & 2 & 190 & 482 & 440 & 0.02\\
+ & Glasgow-staged & 262 & 2 & 78 & 180 & 94 & 7\\
+ & SAT & 273 & 2 & 227 & 44 & -- & --\\
+ & Sun--Luo & 44 & 2 & 31 & 12 & 9 & 0.02\\
+\midrule[.25pt]
+Cora & LAD & 82 & 2 & 31 & 49 & 43 & 0.06\\
+ & Glasgow-staged & 308 & 2 & 16 & 292 & 35 & 233\\
+ & SAT & 125 & 2 & 93 & 30 & -- & --\\
+ & Sun--Luo & 11 & 2 & 5 & 6 & 3 & 0.03\\
+\midrule[.25pt]
+PubMed & Glasgow-staged & 1,565 & 2 & 156 & 1,423 & 1,195 & 26\\
+ & SAT & 1,293 & 2 & 987 & 311 & -- & --\\
+ & Sun--Luo & 104 & 2 & 51 & 51 & 38 & 0.09\\
+\midrule[.25pt]
+PubMed (10\,s) & LAD & 3,315 & 2 & 430 & 2,915 & 2,703 & 10\\
+\midrule[.25pt]
+Hard core & LAD & 400 & 2 & 201 & 167 & 154 & 0.67\\
+ & Glasgow-staged & 247 & 2 & 55 & 117 & 27 & 23\\
+ & SAT & 1,139 & 2 & 752 & 318 & -- & --\\
+ & Sun--Luo & 35 & 2 & 7 & 27 & 22 & 0.50\\
+\midrule[.25pt]
+IFC-L & LAD & 49 & 2 & 34 & 17 & 14 & 0.01\\
+ & Glasgow-staged & 55 & 2 & 13 & 37 & 16 & 1\\
+ & SAT & 38 & 2 & 31 & 6 & -- & --\\
+ & Sun--Luo & 8 & 3 & 3 & 5 & 2 & 0.01\\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -20,7 +20,7 @@ exhausted.  Neo4j runs as one server process holding every host under its own no
 remaining budget, and the session is closed on timeout.
 """
 import multiprocessing as mp
-import os, time
+import os, shutil, time
 
 import kuzu_baseline as kb
 import duckdb_baseline as dbb
@@ -261,8 +261,10 @@ def _kuzu_connection(host, threads, mem):
 def _duck_connection(host, threads, mem, form):
     import duckdb, pandas as pd
     con = duckdb.connect(':memory:')
+    temp_dir = f'{dbb.TEMP}_{os.getpid()}'
+    os.makedirs(temp_dir, exist_ok=True)
     con.execute(f"SET threads={threads}; SET memory_limit='{mem}GB'; SET preserve_insertion_order=false; "
-                f"SET temp_directory='{dbb.TEMP}'")
+                f"SET temp_directory='{temp_dir}'")
     xyz = host['candidate_xyz']
     con.register('nodes_df', pd.DataFrame(dict(id=range(len(xyz)), x=[p[0] for p in xyz],
                                                y=[p[1] for p in xyz], z=[p[2] for p in xyz])))
@@ -317,6 +319,8 @@ def _duck_pgq(identity, doms, hits, con):
 class Neo4j:
     """One driver for the resident Neo4j server; every host is a node label."""
     driver = None
+    zombies = 0
+    restarts = 0
 
     @classmethod
     def get(cls):
@@ -331,23 +335,79 @@ def neo4j_label(identity):
 
 
 def neo4j_ask(identity, doms, hits, end, form):
+    """One query with a server-side transaction timeout; a watchdog terminates the transaction
+    (TERMINATE TRANSACTIONS) when the budget is exceeded, because Neo4j does not check the timeout in
+    every operator (amendment D6-D).  A terminated or timed-out query is stopped, not exhausted."""
+    import threading, uuid
     from neo4j import Query
-    from neo4j.exceptions import ClientError, TransientError, DatabaseError
+    from neo4j.exceptions import ClientError, TransientError, DatabaseError, ServiceUnavailable
     rest = end - time.perf_counter()
     if rest <= 0.001:
         raise Budget()
     q, params = cypher(identity, doms, hits, 'base' if form == 'base' else form, label=neo4j_label(identity))
-    try:
-        with Neo4j.get().session(database='neo4j') as s:
-            rec = s.run(Query(q, timeout=rest), params).single()
-    except (ClientError, TransientError, DatabaseError) as exc:
+    tag = uuid.uuid4().hex
+    stop = threading.Event()
+
+    def watchdog():
+        if stop.wait(rest + 0.2):
+            return
+        try:
+            with Neo4j.get().session(database='system') as adm:
+                ids = [r['transactionId'] for r in adm.run(
+                    'SHOW TRANSACTIONS YIELD transactionId, metaData WHERE metaData.idcon = $t RETURN transactionId', t=tag)]
+                if ids:
+                    adm.run('TERMINATE TRANSACTIONS $ids', ids=ids).consume()
+        except Exception:
+            pass
+    th = threading.Thread(target=watchdog, daemon=True); th.start()
+    box = {}
+
+    def work():
+        try:
+            with Neo4j.get().session(database='neo4j') as s:
+                box['rec'] = s.run(Query(q, timeout=rest, metadata={'idcon': tag}), params).single()
+        except BaseException as exc:      # noqa: BLE001
+            box['exc'] = exc
+    wt = threading.Thread(target=work, daemon=True); wt.start()
+    wt.join(rest + 0.3)
+    stop.set()
+    if wt.is_alive():                       # the server keeps the terminated query running: abandon it;
+        Neo4j.zombies += 1                  # the server is restarted before the next run's timer starts
+        raise Budget()
+    if 'exc' in box:
+        exc = box['exc']
         msg = str(exc)
-        if 'Timeout' in msg or 'timeout' in msg or 'terminated' in msg.lower():
+        if isinstance(exc, (ClientError, TransientError, DatabaseError, ServiceUnavailable)) and \
+                (time.perf_counter() >= end or 'imeout' in msg or 'erminated' in msg):
             raise Budget()
-        raise RuntimeError(msg[:300])
+        raise RuntimeError(f'{type(exc).__name__}: {msg}'[:300])
     if time.perf_counter() > end:
         raise Budget()
+    rec = box.get('rec')
     return None if rec is None else [int(v) for v in rec.values()]
+
+
+def neo4j_restart_if_needed():
+    """Kill and restart the Neo4j server after an abandoned query (outside every timer), as other engines'
+    processes are killed at the budget.  Returns the restart seconds or None."""
+    if not Neo4j.zombies:
+        return None
+    import subprocess, sys as _sys
+    from pathlib import Path as _P
+    t = time.perf_counter()
+    if Neo4j.driver is not None:
+        try:
+            Neo4j.driver.close()
+        except Exception:
+            pass
+        Neo4j.driver = None
+    store = _P(__file__).resolve().parents[1] / 'diagnostic/neo4j_store.py'
+    subprocess.run(['pkill', '-9', '-f', 'org.neo4j'], check=False)
+    time.sleep(2)
+    subprocess.run([_sys.executable, str(store), 'start'], check=True, capture_output=True)
+    Neo4j.zombies = 0
+    Neo4j.restarts += 1
+    return time.perf_counter() - t
 
 
 # ---------------------------------------------------------------- reduction -----------
@@ -391,14 +451,17 @@ class Server:
         return self.p.is_alive()
 
     def close(self):
+        pid = self.p.pid
         if self.p.is_alive():
             self.p.kill()
         self.p.join()
+        if pid:
+            shutil.rmtree(f'{dbb.TEMP}_{pid}', ignore_errors=True)
 
 
 def prepare(method, identity):
     if parse(method)[0] == 'neo4j':
-        return None
+        return neo4j_restart_if_needed()
     key = (method, kb.host_key(identity))
     srv = _SERVERS.get(key)
     if srv is not None and srv.alive():

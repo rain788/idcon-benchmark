@@ -82,5 +82,17 @@
  "duckpgq": "Dani\\\"{e}l ten Wolde, Tavneet Singh, G\\'{a}bor Sz\\'{a}rnyas, and Peter Boncz. 2023. DuckPGQ: Efficient Property Graph Queries in an Analytical RDBMS. In \\textit{CIDR 2023}.",
  "pysat": "Alexey Ignatiev, Antonio Morgado, and Joao Marques-Silva. 2018. PySAT: A Python Toolkit for Prototyping with SAT Oracles. In \\textit{SAT 2018}, LNCS 10929, 428--437. \\url{https://doi.org/10.1007/978-3-319-94144-8_26}",
  "ifc": "ISO 16739-1:2018. Industry Foundation Classes (IFC) for data sharing in the construction and facility management industries, Part 1: Data schema. International Organization for Standardization.",
- "bsisamples": "buildingSMART International. 2020. Duplex Apartment and Medical-Dental Clinic test files (CC BY 4.0). \\url{https://github.com/buildingsmart-community/Community-Sample-Test-Files}"
+ "bsisamples": "buildingSMART International. 2020. Duplex Apartment and Medical-Dental Clinic test files (CC BY 4.0). \\url{https://github.com/buildingsmart-community/Community-Sample-Test-Files}",
+ "neo4j": "Neo4j, Inc. 2025. Neo4j Community Edition 5.26. \\url{https://neo4j.com/}",
+ "ids": "buildingSMART International. 2024. Information Delivery Specification (IDS) 1.0. \\url{https://github.com/buildingSMART/IDS}",
+ "viennids": "Patrick Loibl, Simon Fischer, Daniel Pfeiffer, Harald Urban, and Christian Schranz. 2025. Information Delivery Specification (IDS) dataset for code compliance checking in context of the City of Vienna. TU Wien Research Data (CC BY 4.0). \\url{https://doi.org/10.48436/qstrj-s5077}",
+ "wcoj": "Hung Q. Ngo, Ely Porat, Christopher R\\'e, and Atri Rudra. 2018. Worst-case Optimal Join Algorithms. \\textit{Journal of the ACM} 65(3), Article 16, 1--40. \\url{https://doi.org/10.1145/3180143}",
+ "graphflow": "Amine Mhedhbi and Semih Salihoglu. 2019. Optimizing Subgraph Queries by Combining Binary and Worst-Case Optimal Joins. \\textit{PVLDB} 12(11), 1692--1704. \\url{https://doi.org/10.14778/3342263.3342643}",
+ "emptyheaded": "Christopher R. Aberger, Andrew Lamb, Susan Tu, Andres N\\\"otzli, Kunle Olukotun, and Christopher R\\'e. 2017. EmptyHeaded: A Relational Engine for Graph Processing. \\textit{ACM Transactions on Database Systems} 42(4), Article 20. \\url{https://doi.org/10.1145/3129246}",
+ "pgschema": "Renzo Angles et al. 2023. PG-Schema: Schemas for Property Graphs. \\textit{Proceedings of the ACM on Management of Data} 1(2), Article 198. \\url{https://doi.org/10.1145/3589778}",
+ "pgkeys": "Renzo Angles et al. 2021. PG-Keys: Keys for Property Graphs. In \\textit{SIGMOD 2021}, 2423--2436. \\url{https://doi.org/10.1145/3448016.3457561}",
+ "shacl_bim": "Sander Stolk and Kris McGlinn. 2020. Validation of IfcOWL datasets using SHACL. In \\textit{Proceedings of the 8th Linked Data in Architecture and Construction Workshop (LDAC 2020)}, CEUR-WS Vol. 2636, 91--104.",
+ "topk": "Ihab F. Ilyas, George Beskales, and Mohamed A. Soliman. 2008. A survey of top-k query processing techniques in relational database systems. \\textit{ACM Computing Surveys} 40(4), Article 11. \\url{https://doi.org/10.1145/1391729.1391730}",
+ "bcf": "buildingSMART International. 2021. BCF XML 3.0, Visualization Information: Component. \\url{https://github.com/buildingSMART/BCF-XML/blob/release_3_0/Documentation/README.md#component}",
+ "ifcmerge": "Qin Zhao, Yuchao Li, Xinhong Hei, and Mingsong Yang. 2020. A Graph-Based Method for IFC Data Merging. \\textit{Advances in Civil Engineering} 2020, 8782740. \\url{https://doi.org/10.1155/2020/8782740}"
 }

@@ -33,8 +33,10 @@ def connection(identity):
     _DB.clear()
     t = time.perf_counter()
     con = duckdb.connect(':memory:')
+    temp_dir = f'{TEMP}_{os.getpid()}'
+    os.makedirs(temp_dir, exist_ok=True)
     con.execute(f"SET threads={THREADS}; SET memory_limit='{MEMORY}'; SET preserve_insertion_order=false; "
-                f"SET temp_directory='{TEMP}'")
+                f"SET temp_directory='{temp_dir}'")
     import pandas as pd
     xyz = identity['candidate_xyz']
     con.register('nodes_df', pd.DataFrame(dict(id=range(len(xyz)), x=[p[0] for p in xyz],

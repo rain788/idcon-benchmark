@@ -1,21 +1,52 @@
-\section{Experiments, Amendments and Deviations}
+\section{Measurement and Reference Checks}
 \label{app:registration}
-The study ran as three benchmark stages and five diagnostic experiments, each fixed by a hash-stamped design record before its runs; the records and amendments are released. Result directories keep historical names because the hashes of the frozen records refer to them: \path{results/} holds stage~1, \path{results/revision_r1/} stage~2, \path{results/revision_r2/} stage~3, and \path{results/pvldb/} the experiments D1--D5. The technical report lists, for every analysis, when it was fixed and what was known then.
+\textbf{Sampling frames.} The four-worker sweep covers every scenario. Table~\ref{tab:phases} includes all \dbUniverse{} Hard tasks, including controls. For the Hard column of Table~\ref{tab:db6}, we sample one task per ancestor. Default configurations share \dbSample{} tasks. The four-thread configurations use a separate sample with \dbShared{} tasks in common. All configurations use identical tasks on the other suites. Engine errors, including temporary storage failures, incur the timeout penalty.
 
-\textbf{Stages.} Stage~1 built IdCon-Hard and IdCon-HPRD and ran LAD, Glasgow, CP-SAT, Trad-CP and first-match. Amendments: \textsf{decoy\_s} turned out to be decided by its tables and stayed as a control, with \textsf{focal\_v} added before any of its runs; three unresolved references were settled with a solver of the authors and re-settled without it in stage~2; Glasgow-staged was added after default Glasgow answered no IdCon-HPRD run. Stage~1 also ran two unpublished solvers of the authors, which the stage-2 record removed before any further run; they support no result here. Stage~2 re-queried every unconfirmed negative and added the enumeration and ASP methods, IdCon-HPRD-X and -HPRD-H, 10\,s reruns and embedding counts. Stage~3 (8\,GB VM, \calibRatio{} times slower than the stage-1 VM on IdCon-Hard) added IdCon-Hard-X, -Hard-H and -Cite, SAT, the independent check and 60\,s reruns.
+\textbf{State evidence.} Table~\ref{tab:decision} groups assessed nonempty tasks by support (decisive agreement, forced conflict or reachable $U$). One IFC-L enumeration reaches its cap after observing $U$. An independently checked proof excludes $S$ and table bounds exclude $V$, establishing $\{U\}$. On HPRD-H, we replay witnesses for \heldWitness{} positive state queries. LAD and Glasgow agree on \heldNegative{} exclusions. The label rule excludes $U$. Conflicts occur in \publicConflictOwn{} original-label tasks and \publicConflictOther{} replacement-label tasks.
 
-\textbf{D1--D3.} D1 timed LAD, SAT and a resident executor on IdCon-Cite, and its amendment added the bare LAD2025 probe. D2 is the single-machine rerun of the stage methods. The VM ends background processes, so D2 ran in resumable chunks of at most 172\,s (D2-A); the first attempts, with two workers and an unlimited stack, failed from memory exhaustion and were voided (D2-B); runs whose driver was killed twice count as memory failures (D2-C); after the results were known, every failed run was retried once in a fresh driver (D2-D): \smFailRecovered{} of \smFailFirst{} recovered. D3 is the residency $\times$ propagation ablation, fixed after D2's 2\,s pass.
+\textbf{Integrity.} We replayed \rtWitnesses{} mappings from \rtRunsTotal{} sweep and retry records, \pairedReplay{} from \pairedRuns{} panel runs and \controlMaps{} from \controlTrials{} single-worker controls. All certified answers agree with the assessed references. We test sensitivity to excluding \refOpenAfter{} provisional Hard references (\xtab{tab:refs}). All comparisons exclude the authors' exploratory solvers.
 
-\textbf{D4 and D5.} D4 (database engines, SAT-inc, two repeats, homomorphic labels, the D3 matcher on IdCon-Hard plain and IdCon-IFC, and the memory rerun on an 8\,GB machine) and D5 (IdCon-IFC) were written after D1--D3 were known and pushed to the public repository before their first run. Amendment D4-A: the D2 Python environment with clingo no longer existed, so ASP-cautious failed on every IdCon-IFC task, and DuckDB spilled temporary files into a folder where they could not be deleted; clingo 5.8.3 was installed, DuckDB's temporary directory moved, and the 1,151 affected records were voided, kept apart and repeated.
-
-\section{Additional Results}
-\label{app:more}
-Table~\ref{tab:completion} gives completion at 0.5--10\,s, Table~\ref{tab:queries} the engine calls of each adapter, Table~\ref{tab:ifcmethods} the methods on IdCon-IFC, Table~\ref{tab:variance} the repeats and Table~\ref{tab:refs} results on fully confirmed references. \ifextended Appendix~\ref{app:extended}\else The extended version in the repository\fi{} adds IdCon-Hard-X, correct runs by label, runtime failures, IdCon-Hard by stratum and the frozen stage results with the machine of every column.
-
+\begingroup
 \let\idconTable\table\let\endidconTable\endtable
 \renewenvironment{table}[1][]{\idconTable[H]}{\endidconTable}
-\input{tables/completion}
-\input{tables/queries}
-\input{tables/ifcmethods}
-\input{tables/variance}
-\input{tables/refs_fw}
+\input{tables/negatives6}
+\input{tables/held}
+\input{tables/phases6}
+\endgroup
+\input{tables/endpoints}
+\input{tables/decision}
+\input{tables/db6}
+
+\section{Execution Controls and Query Plans}
+\label{app:endpoints}
+\textbf{Timing.} In the sweep, LAD returns a mapping at $F$, while SAT can respond before decoding. Each task and configuration in Figure~\ref{fig:endpoints} contributes one 2\,s trace. We retain a decoded mapping even if the run later times out. All elapsed times for a task come from the same run. A separate single-worker experiment uses a second Linux host (\xtab{tab:serial}).
+
+\textbf{Glasgow.} All four modes use the same encoding gadgets and line buffering, with ordinary restarts disabled. The staged search timer can include deferred graph construction, so we use eager counters to isolate search time. We rank patterns by the SHA-256 hash of \texttt{2026120701:} followed by the group ID and select the \glProbeGroups{} smallest hashes. For each scenario that issues a restricted query, we replay the first restriction outside scoring. The median time left in the original run is \glProbeLeft\,s. Of \glProbeDone{} completed replays, \glProbeSat{} find a witness and \glProbeUnsat{} exclude one. Median native runtime is \glProbeRuntime\,ms.
+
+\textbf{Reuse.} LAD forks each worker from a parent that has loaded the rooted graph. Each child initializes its own domains and filters. SAT host preloads adjacency, encodes each task and retains one CaDiCaL instance per task through PySAT. SAT fresh starts CaDiCaL for each query. We verify that CNF digests match across both modes and selector policies. SAT call omits the extra role selectors.
+
+\textbf{Route length.} On unanimous width checks with three and six connectors, mean $D-M$ is \widthLadThree{} and \widthLadSix\,ms for LAD call, compared with \widthHostThree{} and \widthHostSix\,ms for LAD host. Each distance group contains different rooms. Table~\ref{tab:branches} reports four-worker medians measured from $F$. We estimate intervals for the workload crossover by resampling rooms, retaining both rules and both methods for each room.
+
+\textbf{Replication.} Using the same hash ordering with seed 20261207, we sample twelve HPRD patterns and up to three IFC-L anchors per distance. We retain both scenarios and randomize task and method order in each pass. Resident Sun--Luo keeps the host in memory and checks witnesses offline. The per-call version also checks them online. For the database panel, one Neo4j client drains outstanding requests after scoring a timeout. Three passes measure run-to-run variation on the same \panelRooms{} anchors.
+
+\textbf{Physical plans.} We use separate processes for \texttt{EXPLAIN}, timed fetch and profiling. We time the first fetch from the moment domain tables are ready and measure peak process RSS until return, error or timeout. End-to-end timing includes domain transfer. Operator counts come from separate successful profiles.
+
+\subsection{Reconstructing a delayed filter}
+The profiled Clinic rooms, ordered by increasing distance to a stair, have local vertex indices \planShortRoom{}, \planMiddleRoom{} and \planLongRoom{}. The nine-role query checks a route $r_0,\ldots,r_6$ and two walls $r_7,r_8$ incident to spaces $r_2,r_4$, respectively. Both unseeded plans generate candidates near $r_2$ before testing the fixed room $r_0$. Full restricts $r_7$ to its wall domain before expanding $r_4$ to $r_5$ and $r_8$. Pruned applies this restriction after both expansions.
+
+We count bindings with multiplicity at this point in the plan. Let $\Gamma(v)$ denote the host neighbours of $v$ and $\deg(v)=|\Gamma(v)|$. Sum over $b\in D_2$, $d\in \Gamma(b)\cap D_1$, $e\in (\Gamma(b)\cap D_3)\setminus\{d\}$ and $a\in(\Gamma(e)\cap D_4)\setminus\{b\}$. For a wall candidate set $W$, the count is
+\[
+ B(W)=\sum_{b,d,e,a}\deg(d)\,|\Gamma(b)\cap W|\,\deg(a)^2 .
+\]
+The factors count the unrestricted neighbour at $r_0$, the candidates for $r_7$ and the two expansions from $r_4$. For Full, $B(D_7)=\planBefore{}$ matches the largest profiled operator output. Delaying the filter gives $B(N)=\planAfter{}$, where $N$ is the host vertex set. This count measures the logical input to the filter. Factorized execution can represent many bindings together, so we measure memory separately as peak process RSS. Seeded starts at the room and tests each domain as it joins the corresponding role.
+
+\clearpage
+\begingroup
+\let\idconTable\table\let\endidconTable\endtable
+\renewenvironment{table}[1][]{\idconTable[H]}{\endidconTable}
+\input{tables/branches}
+\input{tables/residentpaired}
+\newpage
+\input{tables/rewrites}
+\input{tables/plans}
+\endgroup

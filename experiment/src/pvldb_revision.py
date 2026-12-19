@@ -58,6 +58,24 @@ def pct(a, b, d=1):
     return '--' if not b else f'{100 * a / b:.{d}f}'
 
 
+def write_table(path, lines):
+    """Style the headings and group rules independently of the measured cells."""
+    preamble, header = '\n'.join(lines).split(r'\toprule' + '\n', 1)
+    header, body = header.split(r'\midrule', 1)
+    headings = []
+    for line in header.splitlines():
+        if r'\multicolumn' in line:
+            line = line.replace('}{c}{', r'}{c}{\bfseries ')
+        elif line.endswith(r'\\'):
+            cells = line[:-2].split(' & ')
+            line = ' & '.join(r'\bfseries\boldmath ' + c if c else '' for c in cells) + r'\\'
+        headings.append(line)
+    # Retain booktabs' stronger rule below the headers and lighter rules between groups.
+    body = body.replace(r'\midrule', r'\midrule[.25pt]')
+    text = preamble + r'\toprule' + '\n' + '\n'.join(headings) + '\n' + r'\midrule' + body
+    path.write_text(text + '\n', encoding='utf8')
+
+
 # ------------------------------------------------------------------ references
 def references():
     refs, man = {}, {}
@@ -249,6 +267,7 @@ def d3(refs):
                     filter_ms=statistics.median(x['filter_us'] / 1000 for x in q) if q else None,
                     cand=statistics.median(x['candidates'] for x in q) if q else None,
                     par2=anc_mean([dict(group_id=r['group_id'], p=1000 * r['total'] if ok(r, 2.0) else PEN) for r in v], 'p'),
+                    par10s=anc_mean([dict(group_id=r['group_id'], p=1000 * r['total'] if ok(r, 10.0) else 20000.0) for r in v], 'p'),
                     unans=len(un), unans_exist=sum(done(r) == 0 for r in un), unans_cex=sum(done(r) > 0 for r in un),
                     host_load_ms=statistics.median(r['host_load'] * 1000 for r in v if 'host_load' in r)
                     if any('host_load' in r for r in v) else None)
@@ -639,9 +658,12 @@ def d3_macros(ab):
 def d3_table(paper, ab):
     hosts = [('cite_cora', 'Cora'), ('cite_pubmed', 'PubMed'), ('hprd', 'HPRD')]
     T = [r'\begin{table}[t]',
-         r'\caption{D3: residency $\times$ propagation on the Sun--Luo matcher (fixed RI order and LFTJ, 10\,s budget). Query: median round trip (ms); Unans.: existence/counterexample.}',
-         r'\label{tab:ablation}', r'\centering\footnotesize\setlength{\tabcolsep}{2.6pt}',
-         r'\begin{tabular}{llrrrrr}', r'\toprule', r'Host & Arm & 2\,s & 10\,s & PAR-2 & Query & Unans.\ (E/C)\\', r'\midrule']
+         r'\caption{Sun--Luo with RI and LFTJ. Each trace is scored at 2 and 10\,s, with PAR-2 penalties of 4 and 20\,s. Times are in ms. Call is median round trip. E/C counts open existence and counterexample calls at 10\,s. HPRD pools both query families.}',
+         r'\label{tab:ablation}', r'\centering\scriptsize\setlength{\tabcolsep}{1.2pt}',
+         r'\begin{tabular}{llrrrrrr}', r'\toprule',
+         r' & & \multicolumn{2}{c}{2\,s} & \multicolumn{2}{c}{10\,s} & & \\',
+         r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}',
+         r'Host & Arm & Done & PAR-2 & Done & PAR-2 & Call & E/C\\', r'\midrule']
     for h, H in hosts:
         first = True
         for mode, prop, lab in (('percall', 0, 'per call'), ('percall', 1, 'per call + prop.'),
@@ -649,12 +671,14 @@ def d3_table(paper, ab):
             v = ab.get(f'{h}|{mode}|{prop}')
             if not v:
                 continue
-            T.append((f"{H} ({v['runs']})" if first else '') + f" & {lab} & {v['c2']} & {v['c10']} & {fmt(v['par2'])} & {fmt(v['query_ms'], 1)} & {v['unans_exist']}/{v['unans_cex']}\\\\")
+            T.append((f"{H} ({v['runs']})" if first else '') +
+                     f" & {lab} & {v['c2']} & {fmt(v['par2'])} & {v['c10']} & {fmt(v['par10s'])}"
+                     f" & {fmt(v['query_ms'], 1)} & {v['unans_exist']}/{v['unans_cex']}\\\\")
             first = False
         if h != hosts[-1][0]:
             T.append(r'\midrule')
     T += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
-    (paper / 'tables/ablation.tex').write_text('\n'.join(T) + '\n')
+    write_table(paper / 'tables/ablation.tex', T)
 
 
 # ------------------------------------------------------------------ tables derived from frozen records

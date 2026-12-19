@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\caption{Workstation measurements by adapter. Cells: correct runs within 2\,s / ancestor-equal PAR-2 (ms). Bold marks the lowest unrounded score among exact adapters including enumeration. $^\dagger$ marks paired intervals containing zero. Sun--Luo includes the host conversion in every run. n/a: every task outside the adapter scope; $^\ast$: some tasks outside it, counted as unanswered (metric edges for Sun--Luo, more than 30 or 15 roles for ASDMatch and CEMR).}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr rr rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{\bfseries IdCon-Hard core (391)} & \multicolumn{2}{c}{\bfseries IdCon-Hard-X (68)} & \multicolumn{2}{c}{\bfseries IdCon-HPRD (200)} & \multicolumn{2}{c}{\bfseries IdCon-HPRD-X (192)} & \multicolumn{2}{c}{\bfseries IdCon-Cite (192)} & \multicolumn{2}{c}{\bfseries IdCon-IFC-L (348)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+\bfseries\boldmath Method & \bfseries\boldmath 2\,s & \bfseries\boldmath PAR-2 & \bfseries\boldmath 2\,s & \bfseries\boldmath PAR-2 & \bfseries\boldmath 2\,s & \bfseries\boldmath PAR-2 & \bfseries\boldmath 2\,s & \bfseries\boldmath PAR-2 & \bfseries\boldmath 2\,s & \bfseries\boldmath PAR-2 & \bfseries\boldmath 2\,s & \bfseries\boldmath PAR-2\\
+\midrule
+LAD & 287 & \textbf{1,514} & 0 & 4,000 & 200 & 707 & 191 & 738 & 96 & 2,048 & 348 & 64\\
+Glasgow & 212 & 2,119 & 1 & 3,947 & 3 & 3,969 & 16 & 3,810 & 63 & 2,966 & 348 & 388\\
+Glasgow-staged & 255 & 1,699 & 15 & 3,257$^\dagger$ & 173 & 988 & 148 & 1,251 & 77 & 2,652 & 348 & 133\\
+CP-SAT & 140 & 2,803 & 6 & 3,740$^\dagger$ & 194 & 327 & 192 & 282 & 71 & 2,695 & 348 & 19\\
+Trad-CP & 115 & 3,045 & 3 & 3,874 & 194 & 830 & 187 & 827 & 97 & 2,065 & 348 & 31\\
+SAT & 113 & 3,149 & 2 & 3,893 & 200 & 279 & 192 & 287 & 167 & 1,057 & 348 & 42\\
+SAT-inc & 116 & 3,111 & 2 & 3,893 & 200 & 289 & 192 & 295 & 174 & 968 & 348 & 81\\
+ASP-cautious & 15 & 3,898 & 0 & 4,000 & 200 & 481 & 192 & 486 & 142 & 1,470 & 348 & 127\\
+\midrule[.25pt]
+Sun--Luo & 105 & 2,922$^\ast$ & 16 & \textbf{3,163$^\ast$} & 200 & \textbf{46} & 192 & \textbf{46} & 189 & \textbf{130} & 348 & \textbf{11}\\
+ASDMatch & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{n/a} & 174 & 1,632 & 90 & 2,652$^\ast$ & 95 & 2,428 & 268 & 1,487\\
+CEMR & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{n/a} & \multicolumn{2}{c}{n/a} & 48 & 3,087$^\ast$ & 64 & 2,860$^\ast$ & 308 & 562$^\ast$\\
+Enum-Glasgow & 41 & 3,609 & 1 & 3,947 & 182 & 1,602 & 113 & 2,459 & 57 & 2,974 & 348 & 213\\
+Enum-VF2 & 8 & 3,927 & 0 & 4,000 & 81 & 2,632 & 60 & 2,947 & 44 & 3,200 & 348 & 11$^\dagger$\\
+\midrule[.25pt]
+K\`{u}zu & 0 & 4,000 & 0 & 4,000 & 0 & 4,000 & 20 & 3,720 & 9 & 3,869 & 279 & 1,245\\
+DuckDB & 0 & 4,000 & 0 & 4,000 & 2 & 3,968 & 1 & 3,985 & 21 & 3,653 & 240 & 1,260\\
+Neo4j & 0 & 4,000 & 0 & 4,000 & 0 & 4,000 & 40 & 3,412 & 41 & 3,290 & 300 & 600\\
+\midrule[.25pt]
+First-match & 217 & 2,036 & 0 & 4,000 & 115 & 1,927 & 112 & 1,897 & 66 & 2,707 & 348 & 24\\
+\midrule[.25pt]
+VBS unanswered & 63 & -- & 41 & -- & 0 & -- & 0 & -- & 0 & -- & 0 & --\\
+\bottomrule
+\end{tabular*}
+\end{table*}

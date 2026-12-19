@@ -1,0 +1,24 @@
+\begin{table}[t]
+\caption{Rated routes, first fetch (ms), peak process RSS (MiB), and largest profiled operator output (Rows, joins for DuckDB). T denotes 2\,s expiry, M a full buffer pool. Separate 10\,s profiles supply rows where available.}
+\label{tab:plans}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\bfseries K\`{u}zu} & \multicolumn{3}{c}{\bfseries DuckDB}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\bfseries\boldmath Roles & \bfseries\boldmath Form & \bfseries\boldmath ms & \bfseries\boldmath RSS & \bfseries\boldmath Rows & \bfseries\boldmath ms & \bfseries\boldmath RSS & \bfseries\boldmath Rows\\
+\midrule
+9 & Full & 623 & 333 & 34,158,998 & 15.4 & 133 & 878,016\\
+ & Pruned & M & 1147 & -- & 5.9 & 133 & 2,650\\
+ & Seeded & 29.0 & 130 & 8,870 & 5.8 & 133 & 5,622\\
+\midrule[.25pt]
+12 & Full & 1631 & 854 & 16,689,061 & T & 1048 & --\\
+ & Pruned & M & 1164 & -- & 188 & 135 & 11,923,118\\
+ & Seeded & 39.1 & 137 & 8,870 & 7.9 & 135 & 5,622\\
+\midrule[.25pt]
+18 & Full & T & 318 & -- & T & 1028 & --\\
+ & Pruned & T & 552 & -- & T & 588 & --\\
+ & Seeded & 56.4 & 152 & 8,870 & 33.5 & 199 & 457,629\\
+\bottomrule
+\end{tabular*}
+\end{table}

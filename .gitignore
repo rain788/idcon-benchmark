@@ -52,3 +52,13 @@ experiment/results/pvldb/.local_sha_tmp.txt
 experiment/data/processed/idcon_ifc/hosts/
 experiment/data/processed/idcon_ifc/patterns/
 experiment/data/processed/idcon_ifc/tables/
+experiment/data/processed/idcon_ifc_l/hosts/
+experiment/data/processed/idcon_ifc_l/patterns/
+experiment/data/processed/idcon_ifc_l/tables/
+experiment/third_party/wheels_linux/
+experiment/third_party/runtime_libs/
+.venv/
+.env
+paper/pvldb/*.synctex.gz
+paper/pvldb/*.blg
+paper/pvldb/*.bbl

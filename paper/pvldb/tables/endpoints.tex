@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\caption{Four-worker sweep. First positive response $F$ and complete diagnosis $D$ on the same nonempty tasks under one 2\,s deadline. $\Delta$ is median time (ms) after the first response on successful runs with a follow-up call. A dash means no such run. $^\ast$ includes unsupported metric tasks in the denominator.}
+\label{tab:endpoints}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\bfseries Hard core (347)} & \multicolumn{2}{c}{\bfseries Hard-X (60)} & \multicolumn{2}{c}{\bfseries HPRD (200)} & \multicolumn{2}{c}{\bfseries HPRD-X (192)} & \multicolumn{2}{c}{\bfseries Cite (192)} & \multicolumn{2}{c}{\bfseries IFC (682)} & \multicolumn{2}{c}{\bfseries IFC-L (348)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}
+\bfseries\boldmath Adapter & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$ & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$ & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$ & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$ & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$ & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$ & \bfseries\boldmath $F/D$ & \bfseries\boldmath $\Delta$\\
+\midrule
+LAD & 334/246 & 280 & 0/0 & -- & 200/200 & 261 & 192/191 & 274 & 188/96 & 37.5 & 682/682 & 15.0 & 348/348 & 75.1\\
+Glasgow & 269/182 & 224 & 0/0 & -- & 191/3 & 1031 & 119/16 & 910 & 89/63 & 432 & 682/682 & 28.0 & 348/348 & 251\\
+Glasgow-staged & 310/218 & 130 & 16/13 & 207 & 194/173 & 126 & 172/148 & 137 & 122/77 & 236 & 682/682 & 9.7 & 348/348 & 61.9\\
+CP-SAT & 132/109 & 258 & 5/1 & -- & 194/194 & 87.6 & 192/192 & 102 & 76/71 & 37.3 & 682/682 & 4.3 & 348/348 & 9.4\\
+Trad-CP & 134/94 & 345 & 0/0 & -- & 200/194 & 275 & 192/187 & 289 & 98/97 & 71.6 & 682/682 & 4.5 & 348/348 & 13.4\\
+SAT & 125/95 & 211 & 0/0 & -- & 200/200 & 32.4 & 192/192 & 33.8 & 179/167 & 34.6 & 682/682 & 1.7 & 348/348 & 4.0\\
+SAT-inc & 111/99 & 62.2 & 0/0 & -- & 200/200 & 20.6 & 192/192 & 20.9 & 180/174 & 34.5 & 682/682 & 20.1 & 348/348 & 18.7\\
+Sun--Luo & 115/94$^\ast$ & 18.0 & 17/14$^\ast$ & 135 & 200/200 & 16.0 & 192/192 & 15.5 & 190/189 & 29.2 & 682/682 & 2.6 & 348/348 & 8.3\\
+\midrule[.25pt]
+K\`{u}zu & 0/0 & -- & 0/0 & -- & 0/0 & -- & 22/20 & 529 & 14/9 & 394 & 682/682 & 2.4 & 282/279 & 101\\
+DuckDB & 0/0 & -- & 0/0 & -- & 2/2 & 331 & 6/1 & 120 & 22/21 & 229 & 682/682 & 2.1 & 240/240 & 12.2\\
+Neo4j & 0/0 & -- & 0/0 & -- & 4/0 & -- & 49/40 & 887 & 60/41 & 430 & 682/682 & 7.5 & 304/300 & 26.2\\
+\bottomrule
+\end{tabular*}
+\end{table*}

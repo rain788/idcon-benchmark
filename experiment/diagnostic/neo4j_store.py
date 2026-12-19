@@ -39,13 +39,13 @@ def hosts():
 
 def conf():
     c = HOME / 'conf/neo4j.conf'
-    text = c.read_text()
-    extra = ('\n# IdCon D6\nserver.memory.heap.initial_size=4g\nserver.memory.heap.max_size=4g\n'
-             'server.memory.pagecache.size=4g\nserver.default_listen_address=127.0.0.1\n'
-             'dbms.transaction.timeout=0\nserver.bolt.listen_address=127.0.0.1:7687\n'
-             'server.http.enabled=false\n')
-    if '# IdCon D6' not in text:
-        c.write_text(text + extra)
+    want = {'server.memory.heap.initial_size': '4g', 'server.memory.heap.max_size': '4g',
+            'server.memory.pagecache.size': '4g', 'server.default_listen_address': '127.0.0.1',
+            'db.transaction.timeout': '0', 'server.bolt.listen_address': '127.0.0.1:7687',
+            'server.http.enabled': 'false', 'server.https.enabled': 'false'}
+    lines = [l for l in c.read_text().splitlines()
+             if not any(l.strip().lstrip('#').strip().startswith(k + '=') for k in list(want) + ['dbms.transaction.timeout'])]
+    c.write_text('\n'.join(lines + ['# IdCon D6'] + [f'{k}={v}' for k, v in want.items()]) + '\n')
 
 
 def build():
@@ -62,8 +62,8 @@ def build():
     (WORK / 'labels.json').write_text(json.dumps(sorted(hs)))
     conf()
     subprocess.run([str(HOME / 'bin/neo4j-admin'), 'dbms', 'set-initial-password', g6.NEO4J_AUTH[1]], check=False)
-    subprocess.run([str(HOME / 'bin/neo4j-admin'), 'database', 'import', 'full', '--overwrite-destination=true',
-                    f'--nodes={WORK / "nodes.csv"}', f'--relationships={WORK / "rels.csv"}', 'neo4j'], check=True)
+    subprocess.run([str(HOME / 'bin/neo4j-admin'), 'database', 'import', 'full', 'neo4j', '--overwrite-destination=true',
+                    f'--nodes={WORK / "nodes.csv"}', f'--relationships={WORK / "rels.csv"}'], check=True)
     print('labels', len(hs))
 
 
@@ -81,9 +81,12 @@ def start():
         for lab in labels:
             s.run(f'CREATE INDEX idx_{lab} IF NOT EXISTS FOR (n:{lab}) ON (n.id)').consume()
         s.run('CALL db.awaitIndexes(600)').consume()
+        for lab in labels:                      # warm the page cache (outside every timed run)
+            s.run(f'MATCH (n:{lab})-[r]-() RETURN count(r)').consume()
         n = s.run('MATCH (n) RETURN count(n) AS c').single()['c']
         m = s.run('MATCH ()-[r]->() RETURN count(r) AS c').single()['c']
     print('online', len(labels), 'labels', n, 'nodes', m, 'relationships')
+    assert n > 0 and m > 0, 'empty Neo4j store'
 
 
 def stop():

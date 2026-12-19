@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-07",
+  "record": "Neo4j cancellation and warm-up",
+  "reason": "The first nine calls in the initial Neo4j block caused three service restarts. Restarting a dedicated server on any client overrun repeatedly included cold JVM compilation in following tasks. The initial block is retained separately and excluded in full.",
+  "change": "Rerun the complete Neo4j panel from the beginning. Keep the 2 s deadline, transaction timeout, termination watchdog, initial host warm-up, affinity and one client. After recording a timeout, allow up to 15 s outside scoring for the tagged worker to return before restarting the dedicated instance. Never start the next query while an abandoned request is still outstanding. A late result earns no credit. The driver also waits for the study lock to permit queued, nonoverlapping panels.",
+  "original_driver_sha256": "54c6cd3d3379d7c082ff3bd6ffc4c2495adab2919ecd1f5a3fc0d8a3cd04b391"
+}

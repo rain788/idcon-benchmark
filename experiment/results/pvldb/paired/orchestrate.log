@@ -1,0 +1,75 @@
+{"utc": "2026-12-07T12:21:42Z", "design": "17b4ef72afc597d4ffabd87becb92249c87a914460b87cdbc10da400d4f0b4cd", "driver": "54c6cd3d3379d7c082ff3bd6ffc4c2495adab2919ecd1f5a3fc0d8a3cd04b391", "platform": "Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.35", "cpu": [2], "packages": {"duckdb": "1.5.6", "kuzu": "0.11.3", "neo4j": "6.4.1", "python-sat": "1.9.dev25"}, "memory": ["MemTotal:       16262300 kB", "MemFree:        15034788 kB", "MemAvailable:   15444904 kB"]}
+{"utc": "2026-12-07T12:21:42Z", "batch": "kuzu", "planned": 342, "resume": 0}
+{"utc": "2026-12-07T12:22:16Z", "batch": "kuzu", "repeat": 0, "method": "kuzu_pruned", "records": 38}
+{"utc": "2026-12-07T12:22:17Z", "batch": "kuzu", "repeat": 0, "method": "kuzu_seeded", "records": 76}
+{"utc": "2026-12-07T12:22:52Z", "batch": "kuzu", "repeat": 0, "method": "kuzu_cypher", "records": 114}
+{"utc": "2026-12-07T12:23:26Z", "batch": "kuzu", "repeat": 1, "method": "kuzu_pruned", "records": 152}
+{"utc": "2026-12-07T12:24:01Z", "batch": "kuzu", "repeat": 1, "method": "kuzu_cypher", "records": 190}
+{"utc": "2026-12-07T12:24:02Z", "batch": "kuzu", "repeat": 1, "method": "kuzu_seeded", "records": 228}
+{"utc": "2026-12-07T12:24:37Z", "batch": "kuzu", "repeat": 2, "method": "kuzu_cypher", "records": 266}
+{"utc": "2026-12-07T12:24:38Z", "batch": "kuzu", "repeat": 2, "method": "kuzu_seeded", "records": 304}
+{"utc": "2026-12-07T12:25:13Z", "batch": "kuzu", "repeat": 2, "method": "kuzu_pruned", "records": 342}
+{"utc": "2026-12-07T12:25:13Z", "batch": "duckdb", "planned": 342, "resume": 0}
+{"utc": "2026-12-07T12:25:33Z", "batch": "duckdb", "repeat": 0, "method": "duckdb_pruned", "records": 38}
+{"utc": "2026-12-07T12:25:34Z", "batch": "duckdb", "repeat": 0, "method": "duckdb_seeded", "records": 76}
+{"utc": "2026-12-07T12:26:00Z", "batch": "duckdb", "repeat": 0, "method": "duckdb_sql", "records": 114}
+{"utc": "2026-12-07T12:26:20Z", "batch": "duckdb", "repeat": 1, "method": "duckdb_pruned", "records": 152}
+{"utc": "2026-12-07T12:26:47Z", "batch": "duckdb", "repeat": 1, "method": "duckdb_sql", "records": 190}
+{"utc": "2026-12-07T12:26:48Z", "batch": "duckdb", "repeat": 1, "method": "duckdb_seeded", "records": 228}
+{"utc": "2026-12-07T12:27:14Z", "batch": "duckdb", "repeat": 2, "method": "duckdb_sql", "records": 266}
+{"utc": "2026-12-07T12:27:15Z", "batch": "duckdb", "repeat": 2, "method": "duckdb_seeded", "records": 304}
+{"utc": "2026-12-07T12:27:35Z", "batch": "duckdb", "repeat": 2, "method": "duckdb_pruned", "records": 342}
+{"utc": "2026-12-07T12:27:35Z", "batch": "neo4j", "planned": 342, "resume": 0}
+{"utc": "2026-12-07T12:27:56Z", "restart": "dedicated Neo4j", "task": "ifcl_clinic_511__route_rated"}
+{"utc": "2026-12-07T12:28:27Z", "restart": "dedicated Neo4j", "task": "ifcl_clinic_359__route"}
+{"utc": "2026-12-07T12:28:52Z", "restart": "dedicated Neo4j", "task": "ifcl_clinic_82__route_rated"}
+{"utc": "2026-12-07T12:29:22Z", "restart": "dedicated Neo4j", "task": "ifcl_clinic_39__route"}
+{"utc": "2026-12-07T12:29:36Z", "profiler": "b69676650282ab9583d0fe7d4705513147c54370c1b40126498fb0fd8e578aef"}
+{"utc": "2026-12-07T12:29:37Z", "plan": "3_kuzu_base.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:29:41Z", "plan": "3_kuzu_pruned.json.gz", "fetch": "error", "profile": "error"}
+{"utc": "2026-12-07T12:29:42Z", "plan": "3_kuzu_seeded.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:29:42Z", "plan": "3_duckdb_base.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:29:42Z", "plan": "3_duckdb_pruned.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:29:43Z", "plan": "3_duckdb_seeded.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:29:47Z", "plan": "4_kuzu_base.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:29:51Z", "plan": "4_kuzu_pruned.json.gz", "fetch": "error", "profile": "error"}
+{"utc": "2026-12-07T12:29:52Z", "plan": "4_kuzu_seeded.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:30:05Z", "plan": "4_duckdb_base.json.gz", "fetch": "timeout", "profile": "timeout"}
+{"utc": "2026-12-07T12:30:05Z", "plan": "4_duckdb_pruned.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:30:05Z", "plan": "4_duckdb_seeded.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:30:14Z", "plan": "6_kuzu_base.json.gz", "fetch": "timeout", "profile": "error"}
+{"utc": "2026-12-07T12:30:21Z", "plan": "6_kuzu_pruned.json.gz", "fetch": "timeout", "profile": "error"}
+{"utc": "2026-12-07T12:30:21Z", "plan": "6_kuzu_seeded.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:30:34Z", "plan": "6_duckdb_base.json.gz", "fetch": "timeout", "profile": "timeout"}
+{"utc": "2026-12-07T12:30:46Z", "plan": "6_duckdb_pruned.json.gz", "fetch": "timeout", "profile": "timeout"}
+{"utc": "2026-12-07T12:30:47Z", "plan": "6_duckdb_seeded.json.gz", "fetch": "ok", "profile": "ok"}
+{"utc": "2026-12-07T12:30:47Z", "design": "17b4ef72afc597d4ffabd87becb92249c87a914460b87cdbc10da400d4f0b4cd", "driver": "bcd58228aaf443e2c2ec764593fa0ebcfac00d5a1411a90ca30b3ffb7f11937d", "platform": "Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.35", "cpu": [2], "packages": {"duckdb": "1.5.6", "kuzu": "0.11.3", "neo4j": "6.4.1", "python-sat": "1.9.dev25"}, "memory": ["MemTotal:       16262300 kB", "MemFree:        14789460 kB", "MemAvailable:   15501096 kB"]}
+{"utc": "2026-12-07T12:30:47Z", "batch": "neo4j", "planned": 342, "resume": 0}
+{"utc": "2026-12-07T12:31:07Z", "neo4j_drain": 0.5478369260000591, "restart": false, "task": "ifcl_clinic_511__route_rated"}
+{"utc": "2026-12-07T12:31:43Z", "batch": "neo4j", "repeat": 0, "method": "neo4j_pruned", "records": 38}
+{"utc": "2026-12-07T12:32:11Z", "batch": "neo4j", "repeat": 0, "method": "neo4j_seeded", "records": 76}
+{"utc": "2026-12-07T12:32:43Z", "batch": "neo4j", "repeat": 0, "method": "neo4j_cypher", "records": 114}
+{"utc": "2026-12-07T12:32:58Z", "batch": "neo4j", "repeat": 1, "method": "neo4j_pruned", "records": 152}
+{"utc": "2026-12-07T12:33:18Z", "batch": "neo4j", "repeat": 1, "method": "neo4j_cypher", "records": 190}
+{"utc": "2026-12-07T12:33:32Z", "batch": "neo4j", "repeat": 1, "method": "neo4j_seeded", "records": 228}
+{"utc": "2026-12-07T12:33:51Z", "batch": "neo4j", "repeat": 2, "method": "neo4j_cypher", "records": 266}
+{"utc": "2026-12-07T12:34:04Z", "batch": "neo4j", "repeat": 2, "method": "neo4j_seeded", "records": 304}
+{"utc": "2026-12-07T12:34:18Z", "batch": "neo4j", "repeat": 2, "method": "neo4j_pruned", "records": 342}
+{"utc": "2026-12-07T12:34:28Z", "batch": "held", "planned": 800, "resume": 0}
+{"utc": "2026-12-07T12:34:45Z", "batch": "held", "repeat": 0, "method": "sunluo", "records": 200}
+{"utc": "2026-12-07T12:35:44Z", "batch": "held", "repeat": 0, "method": "sat_incremental", "records": 400}
+{"utc": "2026-12-07T12:37:55Z", "batch": "held", "repeat": 0, "method": "glasgow_staged", "records": 600}
+{"utc": "2026-12-07T12:44:46Z", "batch": "held", "repeat": 0, "method": "glasgow", "records": 800}
+{"utc": "2026-12-07T12:44:46Z", "batch": "resident", "planned": 744, "resume": 0}
+{"utc": "2026-12-07T12:44:47Z", "batch": "resident", "repeat": 0, "method": "sunluo_resident", "records": 62}
+{"utc": "2026-12-07T12:44:50Z", "batch": "resident", "repeat": 0, "method": "sunluo", "records": 124}
+{"utc": "2026-12-07T12:45:09Z", "batch": "resident", "repeat": 0, "method": "lad_state", "records": 186}
+{"utc": "2026-12-07T12:45:17Z", "batch": "resident", "repeat": 0, "method": "lad_resident", "records": 248}
+{"utc": "2026-12-07T12:45:18Z", "batch": "resident", "repeat": 1, "method": "sunluo_resident", "records": 310}
+{"utc": "2026-12-07T12:45:35Z", "batch": "resident", "repeat": 1, "method": "lad_state", "records": 372}
+{"utc": "2026-12-07T12:45:37Z", "batch": "resident", "repeat": 1, "method": "sunluo", "records": 434}
+{"utc": "2026-12-07T12:45:46Z", "batch": "resident", "repeat": 1, "method": "lad_resident", "records": 496}
+{"utc": "2026-12-07T12:46:05Z", "batch": "resident", "repeat": 2, "method": "lad_state", "records": 558}
+{"utc": "2026-12-07T12:46:14Z", "batch": "resident", "repeat": 2, "method": "lad_resident", "records": 620}
+{"utc": "2026-12-07T12:46:15Z", "batch": "resident", "repeat": 2, "method": "sunluo_resident", "records": 682}
+{"utc": "2026-12-07T12:46:18Z", "batch": "resident", "repeat": 2, "method": "sunluo", "records": 744}

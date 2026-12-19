@@ -339,4 +339,14 @@ def main(paper, write_json=True):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if '--controls' in sys.argv:
+        import pvldb_controls
+        pvldb_controls.main(Path(sys.argv[1]))
+    elif '--paired' in sys.argv:
+        import pvldb_paired
+        pvldb_paired.main(Path(sys.argv[1]))
+    elif '--workstation' in sys.argv:
+        import pvldb_r3
+        pvldb_r3.main(sys.argv[1])
+    else:
+        main(sys.argv[1], write_json='--tables-only' not in sys.argv)

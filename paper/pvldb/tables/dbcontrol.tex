@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{One worker, all \rlTasks{} IFC-L tasks. First row returned ($F$), diagnoses ($D$), $D$ by rule, tasks gained/lost against Full on identical inputs, and PAR-2 in ms.}
+\label{tab:dbcontrol}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\bfseries\boldmath Engine & \bfseries\boldmath Form & \bfseries\boldmath $F$ & \bfseries\boldmath $D$ & \bfseries\boldmath Width & \bfseries\boldmath Rated & \bfseries\boldmath $+/-$ & \bfseries\boldmath PAR-2\\
+\midrule
+K\`{u}zu & Full & 283 & 281 & 172 & 109 & -- & 1209\\
+ & Pruned & 190 & 190 & 174 & 16 & 2/93 & 1955\\
+ & Seeded & 348 & 348 & 174 & 174 & 67/0 & 28\\
+\midrule[.25pt]
+DuckDB & Full & 240 & 240 & 174 & 66 & -- & 1259\\
+ & Pruned & 285 & 285 & 174 & 111 & 45/0 & 768\\
+ & Seeded & 348 & 348 & 174 & 174 & 108/0 & 22\\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\caption{Nonempty tasks in the four-worker sweep. $n/g$ gives tasks and distinct ancestors within each row. Entries give correct diagnoses by 2\,s / ancestor-equal PAR-2 (ms). Agrees means $\{S\}$ or $\{V\}$, Conflict means $\{S,V\}$, and Missing includes every support containing $U$. Metric tasks outside Sun--Luo count as misses.}
+\label{tab:decision}
+\centering\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+\bfseries\boldmath Suite & \bfseries\boldmath Support & \bfseries\boldmath $n/g$ & \bfseries\boldmath LAD & \bfseries\boldmath Staged & \bfseries\boldmath SAT & \bfseries\boldmath SAT-inc & \bfseries\boldmath Sun--Luo & \bfseries\boldmath K\`{u}zu & \bfseries\boldmath DuckDB\\
+\midrule
+Hard core & Agrees & 186/58 & 102/2012 & 83/2250 & 56/3080 & 57/3037 & 26/3141 & 0/4000 & 0/4000\\
+ & Conflict & 101/39 & 90/999 & 84/1190 & 23/3171 & 26/3077 & 41/2630 & 0/4000 & 0/4000\\
+ & Missing & 60/38 & 54/1044 & 51/1128 & 16/3214 & 16/3196 & 27/2452 & 0/4000 & 0/4000\\
+\midrule[.25pt]
+Hard-X & Agrees & 30/11 & 0/4000 & 3/3314 & 0/4000 & 0/4000 & 3/3300 & 0/4000 & 0/4000\\
+ & Conflict & 20/8 & 0/4000 & 8/2975 & 0/4000 & 0/4000 & 9/2860 & 0/4000 & 0/4000\\
+ & Missing & 10/7 & 0/4000 & 2/3267 & 0/4000 & 0/4000 & 2/2929 & 0/4000 & 0/4000\\
+\midrule[.25pt]
+HPRD & Agrees & 115/99 & 115/701 & 99/949 & 115/278 & 115/291 & 115/44 & 0/4000 & 1/3967\\
+ & Conflict & 85/84 & 85/687 & 74/994 & 85/292 & 85/300 & 85/48 & 0/4000 & 1/3964\\
+\midrule[.25pt]
+HPRD-X & Agrees & 112/93 & 111/729 & 83/1283 & 112/289 & 112/295 & 112/44 & 12/3710 & 1/3969\\
+ & Conflict & 80/77 & 80/702 & 65/1117 & 80/304 & 80/312 & 80/48 & 8/3727 & 0/4000\\
+\midrule[.25pt]
+Cite & Agrees & 66/52 & 57/769 & 40/1959 & 63/462 & 63/494 & 66/41 & 5/3746 & 8/3573\\
+ & Conflict & 126/82 & 39/2380 & 37/2731 & 104/1221 & 111/1106 & 123/152 & 4/3897 & 13/3644\\
+\midrule[.25pt]
+IFC & Agrees & 497/250 & 497/35 & 497/22 & 497/7 & 497/52 & 497/7 & 497/7 & 497/5\\
+ & Conflict & 20/20 & 20/39 & 20/20 & 20/8 & 20/49 & 20/9 & 20/5 & 20/5\\
+ & Missing & 165/165 & 165/23 & 165/14 & 165/16 & 165/63 & 165/6 & 165/28 & 165/5\\
+\midrule[.25pt]
+IFC-L & Agrees & 176/174 & 176/101 & 176/113 & 176/29 & 176/66 & 176/14 & 173/400 & 176/30\\
+ & Missing & 172/172 & 172/28 & 172/154 & 172/56 & 172/97 & 172/7 & 106/2113 & 64/2519\\
+\bottomrule
+\end{tabular*}
+\end{table*}

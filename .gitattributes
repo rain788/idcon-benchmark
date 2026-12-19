@@ -1,3 +1,9 @@
+# SHA-256 indexes cover exact file bytes, including line endings on Windows.
+* -text
+*.sh text eol=lf
+*.gz binary
+*.pdf binary
+*.png binary
 *.so binary
 *.tgz binary
 *.tar.gz binary

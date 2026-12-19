@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Preloaded hosts on the separate single-worker Linux host. Correct by 2\,s out of $N$, then median task time (ms) on the $n$ tasks all three solved by that cutoff. S = Sun--Luo with GQL, D = DuckDB, K = K\`{u}zu. A dash indicates no overlap.}
+\label{tab:residentvm}
+\centering\scriptsize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr}
+\toprule
+\bfseries\boldmath Suite & \bfseries\boldmath $N$ & \bfseries\boldmath S & \bfseries\boldmath D & \bfseries\boldmath K & \bfseries\boldmath $n$ & \bfseries\boldmath S (ms) & \bfseries\boldmath D (ms) & \bfseries\boldmath K (ms)\\
+\midrule
+IFC & 1012 & 1012 & 1012 & 1012 & 1012 & 0.29 & 4.51 & 10.15\\
+HPRD & 200 & 200 & 2 & 0 & 0 & -- & -- & --\\
+HPRD-X & 192 & 192 & 2 & 21 & 1 & 2.46 & 1,909.31 & 1,175.68\\
+Cite & 192 & 189 & 22 & 10 & 8 & 1.55 & 593.88 & 1,286.78\\
+\bottomrule
+\end{tabular*}
+\end{table}

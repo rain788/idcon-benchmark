@@ -1,0 +1,37 @@
+{
+ "source": "buildingsmart-community/Community-Sample-Test-Files@31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08, IFC 2x3",
+ "models": {
+  "Clinic_Architectural.ifc": {
+   "spaces": 269,
+   "doors": 254,
+   "doors_one_space": 236,
+   "doors_two_spaces": 226,
+   "boundaries": 3124,
+   "virtual": 209
+  },
+  "Duplex_A_20110907.ifc": {
+   "spaces": 21,
+   "doors": 14,
+   "doors_one_space": 14,
+   "doors_two_spaces": 10,
+   "boundaries": 265,
+   "virtual": 28
+  },
+  "IFC Schependomlaan.ifc (Design model IFC)": {
+   "spaces": 100,
+   "doors": 205,
+   "doors_one_space": 52,
+   "doors_two_spaces": 21,
+   "boundaries": 1675,
+   "virtual": 667
+  },
+  "1807_EP_AR_v18.ifc (Esplanades)": {
+   "spaces": 285,
+   "doors": 211,
+   "doors_one_space": 0,
+   "doors_two_spaces": 0,
+   "boundaries": 0,
+   "virtual": 0
+  }
+ }
+}
