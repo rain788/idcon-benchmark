@@ -1,14 +1,19 @@
 # IdCon: Identity-Consensus Diagnosis Benchmark
 
-IdCon measures whether a system answers a simple-sounding question correctly:
-*does a requirement pattern hold for **every** admissible embedding of it in an observed graph?*
-A first-match pipeline finds one embedding and reads the observations there; when several
-embeddings are admissible and disagree, its answer depends on search order. IdCon fixes the
-task, the inputs, the reference labels and the scoring, and ships exact baselines.
+Can a system certify a requirement when several graph embeddings fit the same record?
+A first-match pipeline can change its answer with the search order. IdCon distinguishes
+agreement, disagreement, missing observations and the absence of a match. It provides fixed
+tasks, reference labels, scoring rules and exact baselines.
 
-Companion paper: *IdCon: Identity-Consensus Diagnosis over Ambiguous Graph Embeddings* (PVLDB Vol. 20,
-Experiment, Analysis & Benchmark; under submission). Source in `paper/pvldb/`;
-`tools/verify.py` recomputes every table and number of the paper from the frozen records.
+[Paper](paper/pvldb/IdCon_PVLDB.pdf) · [Extended report](paper/pvldb/IdCon_PVLDB_extended.pdf) · [Reproduction guide](REPRODUCE.md) · [Data terms](DATA_LICENSE.md)
+
+This branch covers the public snapshot of *IdCon: Identity-Consensus Diagnosis over Ambiguous Graph Embeddings*.
+The paper and measurements are the ones in [44d9218](https://github.com/rain788/idcon-benchmark/tree/44d921855221092fbe54b1ae4ae9011685818d98).
+The D6 design and drivers describe follow-up work. The checks cover the three benchmark stages and D1–D5.
+
+From the repository root, run `python -B tools/check_release.py` with Python 3.10.
+This offline check verifies the frozen records and the public HPRD-H labels using only the standard library.
+Continue with the [quick start](#quick-start) for tables, examples and input checks.
 
 ## How the study was run
 
@@ -169,29 +174,38 @@ experiment/results/revision_r2/    stage-3 design record, Amendments 5-7, indepe
 experiment/independent/            independent reference check (CNF encoding + CaDiCaL + drat-trim); imports nothing from src/
 experiment/third_party/            patched LAD2025 sources (lad2025_src/) and binary; provenance
 paper/                             LaTeX source, tables and macros (generated), figures, build scripts
-tools/verify.py                    read-only recomputation of every table and macro of the paper
+tools/check_release.py             offline integrity and public test label checks
+tools/verify.py                    read-only comparison of generated result tables and macros
 ```
 
 ## Quick start
 
 ```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt            # Python 3.10
-python tools/verify.py                     # hashes + recomputes every paper table from the frozen records
-# inputs
-tar xzf experiment/data/processed/idcon_hard/inputs.tar.gz -C experiment
-tools/fetch_sunluo_hprd.sh && tools/fetch_cemr_queries.sh && tools/fetch_planetoid.sh
-python tools/rebuild_inputs.py idcon_hprd --install     # regenerates into a fresh directory, checks the
-python tools/rebuild_inputs.py idcon_hprd_x --install   # released hashes, then installs the inputs
-tar xzf experiment/data/processed/idcon_hard_x/inputs.tar.gz -C experiment         # IdCon-Hard-X inputs
-python tools/rebuild_inputs.py idcon_cite --install     # IdCon-Cite (needs tools/fetch_planetoid.sh)
-# solvers
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-replay.txt
+python -B tools/smoke_method.py whole_cp traditional_cp
+python -B tools/verify.py
+```
+
+The two adapters should pass eight cases each. The table check ends with `VERIFIED`.
+When inputs are absent, the analysis uses archived summaries for input-dependent quantities.
+For the seven public suites, follow [input setup](REPRODUCE.md#rebuild-the-inputs) before running
+`python -B tools/verify.py --inputs --replay`. The guide includes Windows instructions.
+
+### Separate timing runs
+
+Use a disposable Linux checkout with the required inputs installed. Record the design before
+collecting new results. Use a fresh output tag for each run so the frozen predictions stay intact.
+
+```bash
+python -m pip install -r requirements.txt
 make -C experiment/third_party/lad2025_src                      # patched LAD2025
 # Glasgow Subgraph Solver: build upstream commit 01ef6ca and place the binary at
 # experiment/third_party/build/glasgow_subgraph_solver
 # SAT baseline and independent check: CaDiCaL 2.1.3 and drat-trim at
 # experiment/third_party/build/{cadical,drat-trim}
-# a timed rerun (new output directory, new timings):
+# A separate timed run with a fresh prediction file
 cd experiment/src && IDCON_STUDY=idcon_hard IDCON_PRED_TAG=myrun python hard_benchmark.py infer --methods lad_state
 ```
 

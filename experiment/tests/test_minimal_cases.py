@@ -14,7 +14,7 @@ Case anchor_outside_domain is the input on which ASP-cautious up to v1.2 returne
 certified UNKNOWN instead of EMPTY (an empty role domain was reported as an empty
 cautious set); it is fixed in v1.3.
 """
-import importlib, os, sys, traceback
+import importlib.util, os, signal, sys, traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -57,16 +57,16 @@ CASES = [
 ]
 EXACT = ['lad_state', 'glasgow', 'glasgow_staged', 'whole_cp', 'traditional_cp', 'enum_glasgow', 'enum_nx',
          'asp_cautious', 'sat_cadical']
-NEEDS = {'lad_state': lambda: (SRC.parent / 'third_party/build/lad2025/lad2025').exists(),
+NEEDS = {'lad_state': lambda: os.name == 'posix' and (SRC.parent / 'third_party/build/lad2025/lad2025').exists(),
          'glasgow': lambda: (SRC.parent / 'third_party/build/glasgow_subgraph_solver').exists(),
          'glasgow_staged': lambda: (SRC.parent / 'third_party/build/glasgow_subgraph_solver').exists(),
          'enum_glasgow': lambda: (SRC.parent / 'third_party/build/glasgow_subgraph_solver').exists(),
          'whole_cp': lambda: importlib.util.find_spec('ortools') is not None,
          'traditional_cp': lambda: importlib.util.find_spec('ortools') is not None,
-         'enum_nx': lambda: importlib.util.find_spec('networkx') is not None,
-         'asp_cautious': lambda: importlib.util.find_spec('clingo') is not None,
+         'enum_nx': lambda: hasattr(signal, 'SIGALRM') and hasattr(signal, 'setitimer') and importlib.util.find_spec('networkx') is not None,
+         'asp_cautious': lambda: os.name == 'posix' and importlib.util.find_spec('clingo') is not None,
          'sat_cadical': lambda: Path(os.environ.get('IDCON_CADICAL', SRC.parent / 'third_party/build/cadical')).exists(),
-         'first_match': lambda: (SRC.parent / 'third_party/build/lad2025/lad2025').exists()}
+         'first_match': lambda: NEEDS['lad_state']()}
 
 
 def test_scoring_interface():
@@ -82,6 +82,14 @@ def test_scoring_interface():
 
 def main():
     wanted = sys.argv[1:] or EXACT + ['first_match']
+    unknown = sorted(set(wanted) - NEEDS.keys())
+    if unknown:
+        sys.exit('Unknown adapter(s): ' + ', '.join(unknown))
+    unavailable = [m for m in wanted if not NEEDS[m]()]
+    if sys.argv[1:] and unavailable:
+        sys.exit('Requested adapter(s) unavailable on this platform or missing dependencies: ' + ', '.join(unavailable))
+    if len(unavailable) == len(wanted):
+        sys.exit('No adapter available. Install requirements-replay.txt and try again.')
     failures, skipped = [], []
     if not test_scoring_interface():
         failures.append(('scoring_interface', '-', 'uncertified answer not kept as an answer'))
@@ -104,7 +112,7 @@ def main():
                 failures.append((name, m, got))
         print(f'{name:24s} ' + ' '.join(f'{c[:12]:>12s}' for c in cells) + f'   expected {expected}')
     if skipped:
-        print('skipped (dependency not installed):', sorted(set(skipped)))
+        print('skipped (platform or missing dependency):', sorted(set(skipped)))
     if failures:
         print('FAILED', failures); sys.exit(1)
     print('PASSED')

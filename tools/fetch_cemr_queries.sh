@@ -3,7 +3,7 @@
 # artifact (Yang et al., PVLDB 19(7), 2026). The files are not redistributed
 # in this repository; their SHA-256 values are recorded in
 # experiment/data/processed/idcon_hprd_x/source_hashes.json and checked by
-# tools/verify.py --inputs.
+# tools/rebuild_inputs.py idcon_hprd_x.
 set -euo pipefail
 COMMIT=1eb4b0710fc6182fd6222f0e7e64dbed1be93642
 DEST="$(cd "$(dirname "$0")/.." && pwd)/experiment/data/raw/cemr_hprd"
